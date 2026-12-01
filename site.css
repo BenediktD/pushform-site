@@ -61,15 +61,16 @@ header.site { position: sticky; top: 0; z-index: 40; background: var(--bg1);
 
 /* Sprach-Umschalter im Stil eines iOS-Segmentschalters */
 .langsw { margin-left: auto; display: inline-flex; padding: 2px; gap: 2px; border-radius: 10px; background: var(--seg-track); }
-.langsw button { font: inherit; font-size: .8rem; font-weight: 600; min-width: 48px; min-height: 36px; padding: 4px 12px;
+.langsw button, .langsw a { font: inherit; font-size: .8rem; font-weight: 600; min-width: 48px; min-height: 36px; padding: 4px 12px;
                  border: 0; border-radius: 8px; background: transparent; color: var(--body); cursor: pointer;
+                 display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box;
                  transition: background-color .2s ease, box-shadow .2s ease; }
-.langsw button.on { background: var(--seg-on); color: var(--text); font-weight: 800;
+.langsw button.on, .langsw a.on { background: var(--seg-on); color: var(--text); font-weight: 800;
                     box-shadow: 0 0 0 1px var(--seg-ring), 0 1px 3px rgba(0,0,0,.12); }
-html:not(.js) .langsw { display: none; }   /* ohne Skript kein Sprachwechsel – dann auch keine Knoepfe */
-.langsw button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
-@media (prefers-reduced-motion: reduce) { .langsw button { transition: none; } }
-@media (max-width: 48em) { .langsw button { min-height: 44px; } }
+html:not(.js) .langsw:not(nav) { display: none; }   /* Knoepfe brauchen das Skript; die Links der Startseite nicht */
+.langsw button:focus-visible, .langsw a:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .langsw button, .langsw a { transition: none; } }
+@media (max-width: 48em) { .langsw button, .langsw a { min-height: 44px; } }
 
 /* ---------- Knopf ---------- */
 .btn { display: inline-block; background: var(--btn-bg); color: var(--btn-fg); padding: 13px 26px; border-radius: 999px;

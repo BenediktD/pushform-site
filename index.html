@@ -11,20 +11,22 @@
 <meta name="description" content="PushForm zählt deine Liegestütze automatisch per iPhone-Kamera – direkt auf dem Gerät. Mit Trainingsplan, Streaks und Wochen-Challenge. Kostenlos, ohne Konto.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://pushform.de/">
+<link rel="alternate" hreflang="de" href="https://pushform.de/">
+<link rel="alternate" hreflang="en" href="https://pushform.de/en/">
+<link rel="alternate" hreflang="x-default" href="https://pushform.de/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PushForm">
 <meta property="og:url" content="https://pushform.de/">
 <meta property="og:title" content="PushForm – Liegestütze per Kamera zählen">
 <meta property="og:description" content="PushForm zählt deine Liegestütze automatisch per iPhone-Kamera – direkt auf dem Gerät. Mit Trainingsplan, Streaks und Wochen-Challenge. Kostenlos, ohne Konto.">
-<meta property="og:image" content="https://pushform.de/media/pushform-liegestuetze-app-vorschau.jpg?v=2">
+<meta property="og:image" content="https://pushform.de/media/pushform-push-up-counter-app-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PushForm App-Icon und zwei Bildschirme der App: Jahresziel und Kamera-Zählung">
+<meta property="og:image:alt" content="PushForm app icon and two app screens: yearly goal and camera counting">
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://pushform.de/media/pushform-liegestuetze-app-vorschau.jpg?v=2">
-<meta name="apple-itunes-app" content="app-id=6785243655">
+<meta name="twitter:image" content="https://pushform.de/media/pushform-push-up-counter-app-preview.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"PushForm","alternateName":"PushForm App","url":"https://pushform.de/"}</script>
 <script type="application/ld+json">
 [
@@ -151,15 +153,17 @@
  }
 ]
 </script>
-<link rel="stylesheet" href="site.css?v=20261127c">
+<link rel="stylesheet" href="site.css?v=20261201a">
 <script>document.documentElement.classList.add('js');
-// Groesstes Element (mittleres iPhone) frueh laden: Die deutsche Fassung steht
-// im HTML, die englische tauscht das Sprachskript erst am Seitenende ein –
-// deshalb hier dieselbe Sprachwahl wie dort und die englische vorladen.
-(function(){var q=(location.search.match(/[?&]lang=(de|en)/i)||[])[1],l=q?q.toLowerCase():null;
-if(!l){try{l=localStorage.getItem('pf_lang');}catch(e){}}
-if(l!=='de'&&l!=='en')l=(navigator.language||'en').toLowerCase().indexOf('de')===0?'de':'en';
-if(l==='en'){var k=document.createElement('link');k.rel='preload';k.as='image';k.href='media/screens/en/pushform-push-up-counter-camera.jpg';k.setAttribute('fetchpriority','high');document.head.appendChild(k);}})();
+// Englische Fassung liegt unter /en/. Wer nicht deutsch eingestellt ist (und
+// nichts anderes gewaehlt hat), wird einmalig dorthin geschickt. Suchroboter
+// nicht: Sie lesen jede Fassung unter ihrer eigenen Adresse (hreflang).
+(function(){var u=navigator.userAgent||'';
+if(/bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthouse/i.test(u))return;
+if(/[?&]lang=de/i.test(location.search)){try{localStorage.setItem('pf_lang','de');}catch(e){}return;}
+var l=null;try{l=localStorage.getItem('pf_lang');}catch(e){}
+if(l==='de')return;
+if(l==='en'||(navigator.language||'').toLowerCase().indexOf('de')!==0)location.replace('en/'+location.hash);})();
 </script>
 <style>
   .s { padding: 88px 20px; }
@@ -300,7 +304,7 @@ if(l==='en'){var k=document.createElement('link');k.rel='preload';k.as='image';k
   <div class="topbar">
     <a class="brand" href="index.html"><span class="fig" aria-hidden="true"></span>PushForm</a>
     <nav class="topnav" aria-label="Bereiche" data-en-label="Sections"><a href="#top" data-en="Home">Start</a><a href="#funktionen" data-en="Features">Features</a><a href="#bewertungen" data-en="Reviews">Bewertungen</a><a href="#fragen" data-en="Support">Support</a></nav>
-    <span class="langsw" role="group" aria-label="Sprache" data-en-label="Language"><button type="button" data-lang="de" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button></span>
+    <nav class="langsw" aria-label="Sprache" data-en-label="Language"><a href="./?lang=de" data-lang="de" lang="de" hreflang="de" aria-label="Deutsch" aria-current="page" class="on">DE</a><a href="en/" data-lang="en" lang="en" hreflang="en" aria-label="English">EN</a></nav>
   </div>
 </header>
 <main id="inhalt" class="skip-target" tabindex="-1">
@@ -472,7 +476,7 @@ if(l==='en'){var k=document.createElement('link');k.rel='preload';k.as='image';k
   var d=document.querySelector('dialog.lightbox'), box=document.querySelector('.showcase');
   if(!d||!box||!d.showModal)return;
   var big=d.querySelector('img');
-  // Delegiert, weil der Sprachschalter den Inhalt der Bilder austauscht.
+  // Delegiert: ein Haendler fuer alle Bilder.
   box.addEventListener('click',function(e){
     var b=e.target.closest('.zoom'); if(!b)return;
     var i=b.querySelector('img'); big.src=i.getAttribute('src'); big.alt=i.alt; d.showModal();
@@ -482,36 +486,8 @@ if(l==='en'){var k=document.createElement('link');k.rel='preload';k.as='image';k
 })();
 </script>
 <script>
-(function(){
-  var en=document.getElementById('en');
-  var deN=[],enN=[];
-  if(en){
-    var start=en.previousElementSibling; while(start&&start.tagName!=='HR'){start=start.previousElementSibling;} if(!start)start=en;
-    var inEn=false;
-    Array.prototype.forEach.call(document.body.children,function(el){
-      if(el.classList.contains('site')||el.tagName==='SCRIPT')return;
-      if(el===start){inEn=true; if(el.tagName==='HR'){el.style.display='none'; return;}}
-      (inEn?enN:deN).push(el);
-    });
-  }
-  var nodes=document.querySelectorAll('[data-en]');
-  var deTxt=[]; nodes.forEach(function(n){deTxt.push(n.innerHTML);});
-  var btns=document.querySelectorAll('.langsw button');
-  function apply(l){
-    deN.forEach(function(e){e.style.display=l==='de'?'':'none';});
-    enN.forEach(function(e){e.style.display=l==='en'?'':'none';});
-    nodes.forEach(function(n,i){n.innerHTML=l==='en'?n.getAttribute('data-en'):deTxt[i];});
-    document.documentElement.lang=l;
-    try{localStorage.setItem('pf_lang',l);}catch(e){}
-    btns.forEach(function(b){var on=b.getAttribute('data-lang')===l; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false');}); document.querySelectorAll('[data-en-label]').forEach(function(n){ if(!n.dataset.deLabel) n.dataset.deLabel=n.getAttribute('aria-label'); n.setAttribute('aria-label', l==='en'?n.dataset.enLabel:n.dataset.deLabel); });
-  }
-  var q=(location.search.match(/[?&]lang=(de|en)/i)||[])[1];
-  var init=q?q.toLowerCase():null;
-  if(!init){try{init=localStorage.getItem('pf_lang');}catch(e){}}
-  if(!init)init=(navigator.language||'en').toLowerCase().indexOf('de')===0?'de':'en';
-  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-lang'));});});
-  apply(init);
-})();
+// Die gewaehlte Sprache merken, damit die Startseite nicht zurueckleitet.
+document.querySelectorAll('.langsw a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('pf_lang',a.getAttribute('data-lang'));}catch(e){}});});
 </script>
 <script>
 (function(){
