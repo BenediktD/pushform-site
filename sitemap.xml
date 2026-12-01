@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://pushform.de/</loc>
     <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://pushform.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pushform.de/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pushform.de/en/"/>
+    <image:image><image:loc>https://pushform.de/media/pushform-app-icon.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/pushform-app-icon-512.png</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/pushform-push-up-counter-app-preview.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/screens/de/pushform-liegestuetze-zaehlen-kamera.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/screens/de/pushform-jahresziel-liegestuetze.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/screens/de/pushform-trainingsplan-liegestuetze.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/screens/de/pushform-wochen-challenge-rangliste.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/screens/de/pushform-liegestuetze-statistik.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://pushform.de/en/</loc>
@@ -13,5 +21,13 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pushform.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pushform.de/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pushform.de/en/"/>
+    <image:image><image:loc>https://pushform.de/media/pushform-app-icon.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/pushform-app-icon-512.png</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/pushform-push-up-counter-app-preview.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/screens/en/pushform-push-up-counter-camera.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/screens/en/pushform-yearly-push-up-goal.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/screens/en/pushform-push-up-training-plan.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/screens/en/pushform-weekly-push-up-challenge.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/screens/en/pushform-push-up-stats.jpg</image:loc></image:image>
   </url>
 </urlset>
