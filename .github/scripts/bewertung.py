@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Traegt den App-Store-Durchschnitt (Deutschland) in index.html ein.
+"""Traegt den App-Store-Durchschnitt in beide Startseiten ein: index.html und en/index.html.
 
 Laeuft woechentlich als GitHub-Job (.github/workflows/bewertung.yml), kann aber
 auch von Hand gestartet werden:  python3 .github/scripts/bewertung.py [--trocken]
@@ -12,6 +12,9 @@ auch von Hand gestartet werden:  python3 .github/scripts/bewertung.py [--trocken
   der "Stand" aelter als 30 Tage ist (damit das Datum nicht veraltet und der
   geplante Job bei GitHub nicht mangels Aktivitaet abgeschaltet wird).
 - Die Anzahl der Bewertungen wird bewusst NICHT angezeigt.
+- Beide Seiten bekommen denselben Wert und Stand. Geschrieben wird erst, wenn in
+  BEIDEN alle Textstellen gefunden sind; weicht nur die englische ab, wird sie
+  angeglichen.
 - Sicher im Fehlerfall: Antwort unbrauchbar, zu wenige Bewertungen oder eine
   Textstelle nicht genau so oft gefunden wie erwartet -> nichts schreiben.
 """
@@ -28,6 +31,7 @@ LAENDER = ["de", "at", "ch", "us", "gb", "ca", "au", "nz", "ie", "nl", "be", "lu
            "pt", "se", "no", "dk", "fi", "pl", "cz", "hu", "ro", "gr", "tr", "in", "jp", "kr", "sg",
            "br", "mx", "ae", "za"]
 DATEI = "index.html"
+DATEI_EN = "en/index.html"   # erzeugt mit tools/website_englisch.py (App-Projekt)
 MIN_BEWERTUNGEN = 5        # darunter ist der Schnitt zu wackelig – dann lieber nichts aendern
 MAX_ALTER_TAGE = 30
 MONATE_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -75,6 +79,10 @@ def ersetzen(html, muster, neu, erwartet):
     return re.sub(muster, neu, html)
 
 
+def datum_en(tag):
+    return f"{tag.day} {MONATE_EN[tag.month - 1]} {tag.year}"
+
+
 def main():
     trocken = "--trocken" in sys.argv
     schnitt, anzahl = holen()
@@ -98,7 +106,14 @@ def main():
     alter = (heute - stand_datum).days
 
     print(f"Apple: {schnitt:.3f} aus {anzahl} -> {wert_de} (bisher {alt_de}, Stand {stand_datum}, {alter} Tage alt)")
-    if wert_de == alt_de and alter < MAX_ALTER_TAGE:
+    html_en = open(DATEI_EN, encoding="utf-8").read()
+    alt_en = re.search(r'<strong>(\d\.\d)</strong><span class="vh"> out of 5 stars</span>', html_en)
+    stand_en = re.search(r"as of (\d{1,2} [A-Z][a-z]{2} \d{4})", html_en)
+    if not alt_en or not stand_en:
+        raise SystemExit("Bisherigen Wert oder Stand in en/ nicht gefunden – nichts geaendert.")
+    en_passt = (alt_en.group(1) == alt_de.replace(",", ".")
+                and stand_en.group(1) == datum_en(stand_datum))
+    if wert_de == alt_de and alter < MAX_ALTER_TAGE and en_passt:
         print("Keine Aenderung noetig.")
         ausgabe("changed", "false")
         return
@@ -114,13 +129,22 @@ def main():
                     f'<strong data-en="{wert} out of 5 stars">{wert_de} von 5 Sternen</strong>', 1)
     html = ersetzen(html, r"Stand \d{2}\.\d{2}\.\d{4}", f"Stand {heute:%d.%m.%Y}", 1)
     html = ersetzen(html, r"as of \d{1,2} [A-Z][a-z]{2} \d{4}",
-                    f"as of {heute.day} {MONATE_EN[heute.month - 1]} {heute.year}", 1)
+                    f"as of {datum_en(heute)}", 1)
+
+    # Englische Startseite: dieselben Stellen, nur ohne data-en
+    html_en = ersetzen(html_en, r'<strong>\d\.\d</strong><span class="vh"> out of 5 stars</span>',
+                       f'<strong>{wert}</strong><span class="vh"> out of 5 stars</span>', 1)
+    html_en = ersetzen(html_en, r"--fill:\d+%", f"--fill:{fuellung}%", 1)
+    html_en = ersetzen(html_en, r"<strong>\d\.\d out of 5 stars</strong>",
+                       f"<strong>{wert} out of 5 stars</strong>", 1)
+    html_en = ersetzen(html_en, r"as of \d{1,2} [A-Z][a-z]{2} \d{4}", f"as of {datum_en(heute)}", 1)
 
     zusammenfassung = f"{wert_de} (Stand {heute:%d.%m.%Y})"
     if trocken:
         print(f"Trockenlauf – wuerde schreiben: {zusammenfassung}")
         return
     open(DATEI, "w", encoding="utf-8").write(html)
+    open(DATEI_EN, "w", encoding="utf-8").write(html_en)
     print(f"Geschrieben: {zusammenfassung}")
     ausgabe("changed", "true")
     ausgabe("summary", zusammenfassung)

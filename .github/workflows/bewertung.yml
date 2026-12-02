@@ -1,4 +1,4 @@
-# Traegt einmal pro Woche den App-Store-Durchschnitt in die Startseite ein
+# Traegt einmal pro Woche den App-Store-Durchschnitt in beide Startseiten ein (/ und /en/)
 # (Skript: .github/scripts/bewertung.py). Committet nur, wenn sich etwas geaendert
 # hat oder der "Stand" aelter als 30 Tage ist. Von Hand: Actions -> "Bewertung
 # aktualisieren" -> "Run workflow".
