@@ -80,7 +80,13 @@ def ersetzen(html, muster, neu, erwartet):
 
 
 def datum_en(tag):
-    return f"{tag.day} {MONATE_EN[tag.month - 1]} {tag.year}"
+    # US-Schreibung: "Nov 30, 2026" (Monat vor Tag)
+    return f"{MONATE_EN[tag.month - 1]} {tag.day}, {tag.year}"
+
+
+# Findet das englische Datum in beiden Schreibungen ("30 Nov 2026" von frueher
+# und "Nov 30, 2026" seit 05.12.2026), damit der Umstieg nichts kaputt macht.
+STAND_EN = r"as of ((?:\d{1,2} [A-Z][a-z]{2} \d{4})|(?:[A-Z][a-z]{2} \d{1,2}, \d{4}))"
 
 
 def main():
@@ -108,7 +114,7 @@ def main():
     print(f"Apple: {schnitt:.3f} aus {anzahl} -> {wert_de} (bisher {alt_de}, Stand {stand_datum}, {alter} Tage alt)")
     html_en = open(DATEI_EN, encoding="utf-8").read()
     alt_en = re.search(r'<strong>(\d\.\d)</strong><span class="vh"> out of 5 stars</span>', html_en)
-    stand_en = re.search(r"as of (\d{1,2} [A-Z][a-z]{2} \d{4})", html_en)
+    stand_en = re.search(STAND_EN, html_en)
     if not alt_en or not stand_en:
         raise SystemExit("Bisherigen Wert oder Stand in en/ nicht gefunden – nichts geaendert.")
     en_passt = (alt_en.group(1) == alt_de.replace(",", ".")
@@ -128,7 +134,7 @@ def main():
     html = ersetzen(html, r'<strong data-en="\d\.\d out of 5 stars">\d,\d von 5 Sternen</strong>',
                     f'<strong data-en="{wert} out of 5 stars">{wert_de} von 5 Sternen</strong>', 1)
     html = ersetzen(html, r"Stand \d{2}\.\d{2}\.\d{4}", f"Stand {heute:%d.%m.%Y}", 1)
-    html = ersetzen(html, r"as of \d{1,2} [A-Z][a-z]{2} \d{4}",
+    html = ersetzen(html, STAND_EN,
                     f"as of {datum_en(heute)}", 1)
 
     # Englische Startseite: dieselben Stellen, nur ohne data-en
@@ -137,7 +143,7 @@ def main():
     html_en = ersetzen(html_en, r"--fill:\d+%", f"--fill:{fuellung}%", 1)
     html_en = ersetzen(html_en, r"<strong>\d\.\d out of 5 stars</strong>",
                        f"<strong>{wert} out of 5 stars</strong>", 1)
-    html_en = ersetzen(html_en, r"as of \d{1,2} [A-Z][a-z]{2} \d{4}", f"as of {datum_en(heute)}", 1)
+    html_en = ersetzen(html_en, STAND_EN, f"as of {datum_en(heute)}", 1)
 
     zusammenfassung = f"{wert_de} (Stand {heute:%d.%m.%Y})"
     if trocken:

@@ -11,9 +11,9 @@
 <title>PushForm – Support</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="stylesheet" href="site.css?v=20261201a">
-<script>location.replace('index.html' + location.search + '#fragen');</script>
+<script>location.replace(/[?&]lang=en\b/.test(location.search) ? 'en/#fragen' : 'index.html' + location.search + '#fragen');</script>
 </head>
 <body class="doc">
-<p style="margin-top:56px">Hilfe und Kontakt findest du jetzt in den <a href="index.html#fragen">häufigen Fragen auf der Startseite</a>. · Help and contact are now in the <a href="index.html?lang=en#fragen">FAQ on the home page</a>.</p>
+<p style="margin-top:56px">Hilfe und Kontakt findest du jetzt in den <a href="index.html#fragen">häufigen Fragen auf der Startseite</a>. · Help and contact are now in the <a href="en/#fragen">FAQ on the home page</a>.</p>
 </body>
 </html>
