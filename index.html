@@ -13,6 +13,7 @@
 <link rel="canonical" href="https://pushform.de/">
 <link rel="alternate" hreflang="de" href="https://pushform.de/">
 <link rel="alternate" hreflang="en" href="https://pushform.de/en/">
+<link rel="alternate" hreflang="fr" href="https://pushform.de/fr/">
 <link rel="alternate" hreflang="x-default" href="https://pushform.de/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PushForm">
@@ -25,6 +26,7 @@
 <meta property="og:image:alt" content="PushForm app icon and two app screens: yearly goal and camera counting">
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pushform.de/media/pushform-push-up-counter-app-preview.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"PushForm","alternateName":"PushForm App","url":"https://pushform.de/"}</script>
@@ -52,7 +54,8 @@
   "applicationCategory": "HealthApplication",
   "inLanguage": [
    "de",
-   "en"
+   "en",
+   "fr"
   ],
   "installUrl": "https://apps.apple.com/app/pushform-push-up-tracker/id6785243655",
   "downloadUrl": "https://apps.apple.com/app/pushform-push-up-tracker/id6785243655",
@@ -114,7 +117,7 @@
     "name": "Auf welchen Geräten läuft PushForm?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Auf dem iPhone mit iOS 17 oder neuer. Das gilt auch für das iPhone Duo, zugeklappt und aufgeklappt. Die App gibt es auf Deutsch und Englisch."
+     "text": "Auf dem iPhone mit iOS 17 oder neuer. Das gilt auch für das iPhone Duo, zugeklappt und aufgeklappt. Die App gibt es auf Deutsch, Englisch und Französisch."
     }
    },
    {
@@ -153,17 +156,21 @@
  }
 ]
 </script>
-<link rel="stylesheet" href="site.css?v=20261201a">
+<link rel="stylesheet" href="site.css?v=20261206b">
 <script>document.documentElement.classList.add('js');
-// Englische Fassung liegt unter /en/. Wer nicht deutsch eingestellt ist (und
-// nichts anderes gewaehlt hat), wird einmalig dorthin geschickt. Suchroboter
+// Englische Fassung liegt unter /en/, franzoesische unter /fr/. Wer nicht
+// deutsch eingestellt ist (und nichts anderes gewaehlt hat), wird einmalig
+// dorthin geschickt – franzoesisch Eingestellte nach /fr/, alle anderen nach
+// /en/. Suchroboter
 // nicht: Sie lesen jede Fassung unter ihrer eigenen Adresse (hreflang).
 (function(){var u=navigator.userAgent||'';
-if(/bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthouse/i.test(u))return;
+if(/bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthouse|inspectiontool|googleother/i.test(u))return;
 if(/[?&]lang=de/i.test(location.search)){try{localStorage.setItem('pf_lang','de');}catch(e){}return;}
 var l=null;try{l=localStorage.getItem('pf_lang');}catch(e){}
-if(l==='de')return;
-if(l==='en'||(navigator.language||'').toLowerCase().indexOf('de')!==0)location.replace('en/'+location.hash);})();
+// Neue Sprache: hier in die Liste aufnehmen (wie im Sprachmenue und in hreflang).
+var alle=['de','en','fr'],n=(navigator.language||'').toLowerCase().slice(0,2);
+var z=alle.indexOf(l)>=0?l:(alle.indexOf(n)>=0?n:'en');
+if(z!=='de')location.replace(z+'/'+location.search+location.hash);})();
 </script>
 <style>
   .s { padding: 88px 20px; }
@@ -300,83 +307,91 @@ if(l==='en'||(navigator.language||'').toLowerCase().indexOf('de')!==0)location.r
 </head>
 <body id="top">
 <header class="site">
-  <a class="skip" href="#inhalt" data-en="Skip to content">Zum Inhalt</a>
+  <!-- Kopfzeile: erzeugt mit tools/website_sprachen.py (KOPF) – hier nicht von Hand aendern. -->
+  <a class="skip" href="#inhalt" data-en="Skip to content" data-fr="Aller au contenu">Zum Inhalt</a>
   <div class="topbar">
     <a class="brand" href="index.html"><span class="fig" aria-hidden="true"></span>PushForm</a>
-    <nav class="topnav" aria-label="Bereiche" data-en-label="Sections"><a href="#top" data-en="Home">Start</a><a href="#funktionen" data-en="Features">Features</a><a href="#bewertungen" data-en="Reviews">Bewertungen</a><a href="#fragen" data-en="Support">Support</a></nav>
-    <nav class="langsw" aria-label="Sprache" data-en-label="Language"><a href="./?lang=de" data-lang="de" lang="de" hreflang="de" aria-label="Deutsch" aria-current="page" class="on">DE</a><a href="en/" data-lang="en" lang="en" hreflang="en" aria-label="English">EN</a></nav>
+    <nav class="topnav" aria-label="Bereiche" data-en-label="Sections" data-fr-label="Sections"><a href="#top" data-en="Home" data-fr="Accueil">Start</a><a href="#funktionen" data-en="Features" data-fr="Fonctionnalités">Features</a><a href="#bewertungen" data-en="Reviews" data-fr="Avis">Bewertungen</a><a href="#fragen" data-en="Support" data-fr="Aide">Support</a></nav>
+    <nav class="langmenu" aria-label="Sprache" data-en-label="Language" data-fr-label="Langue"><details>
+      <summary><svg class="globe" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.6 2.6 3.9 5.7 3.9 9.25S14.6 18.65 12 21.25M12 2.75C9.4 5.35 8.1 8.45 8.1 12s1.3 6.65 3.9 9.25"/></svg><span class="cur" aria-hidden="true">DE</span><span class="vh">Sprache: Deutsch (DE)</span></summary>
+      <ul role="list">
+        <li><a href="en/" data-lang="en" lang="en" hreflang="en">English</a></li>
+        <li><a href="./?lang=de" data-lang="de" lang="de" hreflang="de" aria-current="page" class="on">Deutsch</a></li>
+        <li><a href="fr/" data-lang="fr" lang="fr" hreflang="fr">Français</a></li>
+      </ul>
+    </details></nav>
   </div>
 </header>
 <main id="inhalt" class="skip-target" tabindex="-1">
   <section class="s s1 hero">
     <img class="appicon" src="media/pushform-app-icon.jpg" alt="PushForm-App-Icon" width="148" height="148">
     <h1>PushForm</h1>
-    <p class="lead" data-en="You do the push-ups. Your iPhone keeps count.">Du machst die Liegestütze, dein iPhone zählt mit.</p>
-    <p class="tagline" data-en="Free · No account · No ads">Kostenlos · Ohne Konto · Ohne Werbung</p>
+    <p class="lead" data-en="You do the push-ups. Your iPhone keeps count." data-fr="Tu fais les pompes, ton iPhone les compte.">Du machst die Liegestütze, dein iPhone zählt mit.</p>
+    <p class="tagline" data-en="Free · No account · No ads" data-fr="Gratuit · Sans compte · Sans pub">Kostenlos · Ohne Konto · Ohne Werbung</p>
       <div class="cta">
-        <a class="store-badge" href="https://apps.apple.com/app/pushform-push-up-tracker/id6785243655" data-en='<img src="app-store-badge-en.svg" alt="Download on the App Store" width="156" height="52">'><img src="app-store-badge-de.svg" alt="Laden im App Store" width="156" height="52"></a>
-        <div class="score" data-en='<div><strong>4.8</strong><span class="vh"> out of 5 stars</span> <span class="sf" style="--fill:96%" aria-hidden="true">★★★★★</span></div><div class="sub">on the App Store</div>'><div><strong>4,8</strong><span class="vh"> von 5 Sternen</span> <span class="sf" style="--fill:96%" aria-hidden="true">★★★★★</span></div><div class="sub">im App Store</div></div>
+        <a class="store-badge" href="https://apps.apple.com/app/pushform-push-up-tracker/id6785243655" data-en='<img src="app-store-badge-en.svg" alt="Download on the App Store" width="156" height="52">' data-fr='<img src="app-store-badge-en.svg" alt="Download on the App Store" width="156" height="52">'><img src="app-store-badge-de.svg" alt="Laden im App Store" width="156" height="52"></a>
+        <div class="score" data-en='<div><strong>4.8</strong><span class="vh"> out of 5 stars</span> <span class="sf" style="--fill:96%" aria-hidden="true">★★★★★</span></div><div class="sub">on the App Store</div>' data-fr='<div><strong>4,8</strong><span class="vh"> étoiles sur 5</span> <span class="sf" style="--fill:96%" aria-hidden="true">★★★★★</span></div><div class="sub">sur l’App Store</div>'><div><strong>4,8</strong><span class="vh"> von 5 Sternen</span> <span class="sf" style="--fill:96%" aria-hidden="true">★★★★★</span></div><div class="sub">im App Store</div></div>
       </div>
   </section>
 
   <div class="s s1 stage">
-    <div class="fan" data-en='<img class="ph l" src="media/screens/en/pushform-push-up-training-plan.jpg" alt="" width="660" height="1434" loading="lazy"><img class="ph c" src="media/screens/en/pushform-push-up-counter-camera.jpg" alt="" width="660" height="1434" fetchpriority="high"><img class="ph r" src="media/screens/en/pushform-weekly-push-up-challenge.jpg" alt="" width="660" height="1434" loading="lazy">'><img class="ph l" src="media/screens/de/pushform-trainingsplan-liegestuetze.jpg" alt="" width="660" height="1434" loading="lazy"><img class="ph c" src="media/screens/de/pushform-liegestuetze-zaehlen-kamera.jpg" alt="" width="660" height="1434" fetchpriority="high"><img class="ph r" src="media/screens/de/pushform-wochen-challenge-rangliste.jpg" alt="" width="660" height="1434" loading="lazy"></div>
+    <div class="fan" data-en='<img class="ph l" src="media/screens/en/pushform-push-up-training-plan.jpg" alt="" width="660" height="1434" loading="lazy"><img class="ph c" src="media/screens/en/pushform-push-up-counter-camera.jpg" alt="" width="660" height="1434" fetchpriority="high"><img class="ph r" src="media/screens/en/pushform-weekly-push-up-challenge.jpg" alt="" width="660" height="1434" loading="lazy">' data-fr='<img class="ph l" src="media/screens/en/pushform-push-up-training-plan.jpg" alt="" width="660" height="1434" loading="lazy"><img class="ph c" src="media/screens/en/pushform-push-up-counter-camera.jpg" alt="" width="660" height="1434" fetchpriority="high"><img class="ph r" src="media/screens/en/pushform-weekly-push-up-challenge.jpg" alt="" width="660" height="1434" loading="lazy">'><img class="ph l" src="media/screens/de/pushform-trainingsplan-liegestuetze.jpg" alt="" width="660" height="1434" loading="lazy"><img class="ph c" src="media/screens/de/pushform-liegestuetze-zaehlen-kamera.jpg" alt="" width="660" height="1434" fetchpriority="high"><img class="ph r" src="media/screens/de/pushform-wochen-challenge-rangliste.jpg" alt="" width="660" height="1434" loading="lazy"></div>
   </div>
 
   <section class="s s3" id="funktionen">
     <div class="narrow reveal">
-      <div class="h2wrap"><span class="hic hic-fig" aria-hidden="true"></span><h2 data-en="Count push-ups with your iPhone camera">Liegestütze zählen mit der iPhone-Kamera</h2></div>
-      <p class="intro-text" data-en="PushForm uses your iPhone’s camera to spot every rep and count your push-ups live. You also get a training plan, daily and yearly goals, streaks and a weekly challenge with other people. It’s free, with <strong>no account and no ads</strong>.">PushForm erkennt mit der iPhone-Kamera jede Wiederholung und zählt deine Liegestütze live mit. Dazu kommen ein Trainingsplan, Tages- und Jahresziele, Streaks und eine Wochen-Challenge mit anderen. Die App ist kostenlos und kommt <strong>ohne Konto und ohne Werbung</strong> aus.</p>
+      <div class="h2wrap"><span class="hic hic-fig" aria-hidden="true"></span><h2 data-en="Count push-ups with your iPhone camera" data-fr="Compte tes pompes avec la caméra de ton iPhone">Liegestütze zählen mit der iPhone-Kamera</h2></div>
+      <p class="intro-text" data-en="PushForm uses your iPhone’s camera to spot every rep and count your push-ups live. You also get a training plan, daily and yearly goals, streaks and a weekly challenge with other people. It’s free, with <strong>no account and no ads</strong>." data-fr="Grâce à la caméra de ton iPhone, PushForm repère chaque répétition et compte tes pompes en direct. S’y ajoutent un programme d’entraînement, un objectif du jour et un objectif annuel, des séries de jours et un défi hebdomadaire face à d’autres utilisateurs. L’app est gratuite et fonctionne <strong>sans compte et sans pub</strong>.">PushForm erkennt mit der iPhone-Kamera jede Wiederholung und zählt deine Liegestütze live mit. Dazu kommen ein Trainingsplan, Tages- und Jahresziele, Streaks und eine Wochen-Challenge mit anderen. Die App ist kostenlos und kommt <strong>ohne Konto und ohne Werbung</strong> aus.</p>
     </div>
-    <section class="showcase" aria-label="Funktionen" data-en-label="Features">
+    <section class="showcase" aria-label="Funktionen" data-en-label="Features" data-fr-label="Fonctionnalités">
       <article class="row reveal">
-        <div class="shot" data-en='<button type="button" class="zoom"><img src="media/screens/en/pushform-push-up-counter-camera.jpg" alt="PushForm counting push-ups live with the camera" width="660" height="1434" loading="lazy"><span class="vh"> – enlarge</span></button>'><button type="button" class="zoom"><img src="media/screens/de/pushform-liegestuetze-zaehlen-kamera.jpg" alt="PushForm zählt Liegestütze live mit der Kamera" width="660" height="1434" loading="lazy"><span class="vh"> – vergrößern</span></button></div>
+        <div class="shot" data-en='<button type="button" class="zoom"><img src="media/screens/en/pushform-push-up-counter-camera.jpg" alt="PushForm counting push-ups live with the camera" width="660" height="1434" loading="lazy"><span class="vh"> – enlarge</span></button>' data-fr='<button type="button" class="zoom"><img src="media/screens/en/pushform-push-up-counter-camera.jpg" alt="PushForm compte les pompes en direct avec la caméra" width="660" height="1434" loading="lazy"><span class="vh"> – agrandir</span></button>'><button type="button" class="zoom"><img src="media/screens/de/pushform-liegestuetze-zaehlen-kamera.jpg" alt="PushForm zählt Liegestütze live mit der Kamera" width="660" height="1434" loading="lazy"><span class="vh"> – vergrößern</span></button></div>
         <div class="copy">
-          <p class="kicker" data-en="Counting">Zählen</p>
-          <h3 data-en="The camera counts for you">Die Kamera zählt für dich</h3>
-          <p data-en="Set your iPhone down and start. It counts every push-up live, right on the device. Nothing is recorded.">Stell dein iPhone hin und leg los. Es zählt jeden Liegestütz live mit, direkt auf dem Gerät. Aufgenommen wird dabei nichts.</p>
+          <p class="kicker" data-en="Counting" data-fr="Comptage">Zählen</p>
+          <h3 data-en="The camera counts for you" data-fr="La caméra compte pour toi">Die Kamera zählt für dich</h3>
+          <p data-en="Set your iPhone down and start. It counts every push-up live, right on the device. Nothing is recorded." data-fr="Pose ton iPhone et c’est parti. Il compte chaque pompe en temps réel, directement sur l’appareil. Rien n’est enregistré.">Stell dein iPhone hin und leg los. Es zählt jeden Liegestütz live mit, direkt auf dem Gerät. Aufgenommen wird dabei nichts.</p>
         </div>
       </article>
       <article class="row reveal">
-        <div class="shot" data-en='<button type="button" class="zoom"><img src="media/screens/en/pushform-push-up-training-plan.jpg" alt="Training plan in PushForm with sessions and rest days" width="660" height="1434" loading="lazy"><span class="vh"> – enlarge</span></button>'><button type="button" class="zoom"><img src="media/screens/de/pushform-trainingsplan-liegestuetze.jpg" alt="Trainingsplan in PushForm mit Sessions und Ruhetagen" width="660" height="1434" loading="lazy"><span class="vh"> – vergrößern</span></button></div>
+        <div class="shot" data-en='<button type="button" class="zoom"><img src="media/screens/en/pushform-push-up-training-plan.jpg" alt="Training plan in PushForm with sessions and rest days" width="660" height="1434" loading="lazy"><span class="vh"> – enlarge</span></button>' data-fr='<button type="button" class="zoom"><img src="media/screens/en/pushform-push-up-training-plan.jpg" alt="Programme d’entraînement dans PushForm avec séances et jours de repos" width="660" height="1434" loading="lazy"><span class="vh"> – agrandir</span></button>'><button type="button" class="zoom"><img src="media/screens/de/pushform-trainingsplan-liegestuetze.jpg" alt="Trainingsplan in PushForm mit Sessions und Ruhetagen" width="660" height="1434" loading="lazy"><span class="vh"> – vergrößern</span></button></div>
         <div class="copy">
-          <p class="kicker" data-en="Training plan">Trainingsplan</p>
-          <h3 data-en="A plan that grows with you">Ein Plan, der mitwächst</h3>
-          <p data-en="You start with a test. From there, the plan adapts to how you’re doing and shows you what’s next.">Du startest mit einem Test. Danach passt sich der Plan deiner Leistung an und zeigt dir, was als Nächstes dran ist.</p>
+          <p class="kicker" data-en="Training plan" data-fr="Programme d’entraînement">Trainingsplan</p>
+          <h3 data-en="A plan that grows with you" data-fr="Un programme qui progresse avec toi">Ein Plan, der mitwächst</h3>
+          <p data-en="You start with a test. From there, the plan adapts to how you’re doing and shows you what’s next." data-fr="Tu commences par un test. Ensuite, le programme s’adapte à tes performances et t’indique la prochaine étape.">Du startest mit einem Test. Danach passt sich der Plan deiner Leistung an und zeigt dir, was als Nächstes dran ist.</p>
         </div>
       </article>
       <article class="row reveal">
-        <div class="shot" data-en='<button type="button" class="zoom"><img src="media/screens/en/pushform-yearly-push-up-goal.jpg" alt="PushForm overview with daily target, yearly goal and streak" width="660" height="1434" loading="lazy"><span class="vh"> – enlarge</span></button>'><button type="button" class="zoom"><img src="media/screens/de/pushform-jahresziel-liegestuetze.jpg" alt="Übersicht in PushForm mit Tagesziel, Jahresziel und Streak" width="660" height="1434" loading="lazy"><span class="vh"> – vergrößern</span></button></div>
+        <div class="shot" data-en='<button type="button" class="zoom"><img src="media/screens/en/pushform-yearly-push-up-goal.jpg" alt="PushForm overview with daily target, yearly goal and streak" width="660" height="1434" loading="lazy"><span class="vh"> – enlarge</span></button>' data-fr='<button type="button" class="zoom"><img src="media/screens/en/pushform-yearly-push-up-goal.jpg" alt="Vue d’ensemble de PushForm avec objectif du jour, objectif annuel et série de jours" width="660" height="1434" loading="lazy"><span class="vh"> – agrandir</span></button>'><button type="button" class="zoom"><img src="media/screens/de/pushform-jahresziel-liegestuetze.jpg" alt="Übersicht in PushForm mit Tagesziel, Jahresziel und Streak" width="660" height="1434" loading="lazy"><span class="vh"> – vergrößern</span></button></div>
         <div class="copy">
-          <p class="kicker" data-en="Yearly goal & streaks">Jahresziel & Streaks</p>
-          <h3 data-en="Keep going, day by day">Dranbleiben, Tag für Tag</h3>
-          <p data-en="A yearly goal, a daily target and your streak keep you on track. If you miss a day, a freeze keeps your streak alive.">Jahresziel, Tagesziel und Streak halten dich bei der Sache. Verpasst du mal einen Tag, rettet ein Freeze deine Streak.</p>
+          <p class="kicker" data-en="Yearly goal & streaks" data-fr="Objectif annuel &amp;amp; séries de jours">Jahresziel & Streaks</p>
+          <h3 data-en="Keep going, day by day" data-fr="Garde le rythme, jour après jour">Dranbleiben, Tag für Tag</h3>
+          <p data-en="A yearly goal, a daily target and your streak keep you on track. If you miss a day, a freeze keeps your streak alive." data-fr="L’objectif annuel, l’objectif du jour et ta série de jours t’aident à tenir le cap. S’il t’arrive de rater un jour, un gel de série la sauve.">Jahresziel, Tagesziel und Streak halten dich bei der Sache. Verpasst du mal einen Tag, rettet ein Freeze deine Streak.</p>
         </div>
       </article>
       <article class="row reveal">
-        <div class="shot" data-en='<button type="button" class="zoom"><img src="media/screens/en/pushform-weekly-push-up-challenge.jpg" alt="Weekly challenge leaderboard in PushForm" width="660" height="1434" loading="lazy"><span class="vh"> – enlarge</span></button>'><button type="button" class="zoom"><img src="media/screens/de/pushform-wochen-challenge-rangliste.jpg" alt="Rangliste der Wochen-Challenge in PushForm" width="660" height="1434" loading="lazy"><span class="vh"> – vergrößern</span></button></div>
+        <div class="shot" data-en='<button type="button" class="zoom"><img src="media/screens/en/pushform-weekly-push-up-challenge.jpg" alt="Weekly challenge leaderboard in PushForm" width="660" height="1434" loading="lazy"><span class="vh"> – enlarge</span></button>' data-fr='<button type="button" class="zoom"><img src="media/screens/en/pushform-weekly-push-up-challenge.jpg" alt="Classement du défi hebdomadaire dans PushForm" width="660" height="1434" loading="lazy"><span class="vh"> – agrandir</span></button>'><button type="button" class="zoom"><img src="media/screens/de/pushform-wochen-challenge-rangliste.jpg" alt="Rangliste der Wochen-Challenge in PushForm" width="660" height="1434" loading="lazy"><span class="vh"> – vergrößern</span></button></div>
         <div class="copy">
-          <p class="kicker" data-en="Weekly challenge">Wochen-Challenge</p>
-          <h3 data-en="A fresh start every week">Jede Woche ein neuer Start</h3>
-          <p data-en="You can take on others under a nickname in one of six leagues. Only push-ups the camera counted go on the leaderboard.">Du kannst unter einem Fantasienamen in einer von sechs Ligen gegen andere antreten. Gewertet wird nur, was die Kamera gezählt hat.</p>
+          <p class="kicker" data-en="Weekly challenge" data-fr="Défi hebdomadaire">Wochen-Challenge</p>
+          <h3 data-en="A fresh start every week" data-fr="Chaque semaine, un nouveau départ">Jede Woche ein neuer Start</h3>
+          <p data-en="You can take on others under a nickname in one of six leagues. Only push-ups the camera counted go on the leaderboard." data-fr="Tu peux te mesurer aux autres sous un pseudo, dans l’une des six ligues. Seules les pompes comptées par la caméra sont retenues pour le classement.">Du kannst unter einem Fantasienamen in einer von sechs Ligen gegen andere antreten. Gewertet wird nur, was die Kamera gezählt hat.</p>
         </div>
       </article>
       <article class="row reveal">
-        <div class="shot" data-en='<button type="button" class="zoom"><img src="media/screens/en/pushform-push-up-stats.jpg" alt="Statistics in PushForm with monthly chart and records" width="660" height="1434" loading="lazy"><span class="vh"> – enlarge</span></button>'><button type="button" class="zoom"><img src="media/screens/de/pushform-liegestuetze-statistik.jpg" alt="Statistik in PushForm mit Monatsverlauf und Rekorden" width="660" height="1434" loading="lazy"><span class="vh"> – vergrößern</span></button></div>
+        <div class="shot" data-en='<button type="button" class="zoom"><img src="media/screens/en/pushform-push-up-stats.jpg" alt="Statistics in PushForm with monthly chart and records" width="660" height="1434" loading="lazy"><span class="vh"> – enlarge</span></button>' data-fr='<button type="button" class="zoom"><img src="media/screens/en/pushform-push-up-stats.jpg" alt="Statistiques dans PushForm avec évolution mensuelle et records" width="660" height="1434" loading="lazy"><span class="vh"> – agrandir</span></button>'><button type="button" class="zoom"><img src="media/screens/de/pushform-liegestuetze-statistik.jpg" alt="Statistik in PushForm mit Monatsverlauf und Rekorden" width="660" height="1434" loading="lazy"><span class="vh"> – vergrößern</span></button></div>
         <div class="copy">
-          <p class="kicker" data-en="Statistics">Statistiken</p>
-          <h3 data-en="See how far you’ve come">Sieh, wie weit du gekommen bist</h3>
-          <p data-en="Reports and records show your progress. Every January, you get your Year in Review.">Berichte und Rekorde zeigen deinen Fortschritt. Im Januar bekommst du deinen Jahresrückblick.</p>
+          <p class="kicker" data-en="Statistics" data-fr="Statistiques">Statistiken</p>
+          <h3 data-en="See how far you’ve come" data-fr="Mesure le chemin parcouru">Sieh, wie weit du gekommen bist</h3>
+          <p data-en="Reports and records show your progress. Every January, you get your Year in Review." data-fr="Les rapports et les records montrent tes progrès. En janvier, tu reçois ton bilan de l’année.">Berichte und Rekorde zeigen deinen Fortschritt. Im Januar bekommst du deinen Jahresrückblick.</p>
         </div>
       </article>
       <div class="extras reveal">
         <div class="card">
           <p class="kicker">Apple Health</p>
-          <p data-en="If you’d like, PushForm saves your workouts and active energy to Apple Health.">Wenn du möchtest, trägt PushForm deine Trainings und die aktive Energie in Apple Health ein.</p>
+          <p data-en="If you’d like, PushForm saves your workouts and active energy to Apple Health." data-fr="Si tu le souhaites, PushForm enregistre tes entraînements et ton énergie active dans l’app Santé d’Apple.">Wenn du möchtest, trägt PushForm deine Trainings und die aktive Energie in Apple Health ein.</p>
         </div>
         <div class="card">
-          <p class="kicker" data-en="Private">Privat</p>
-          <p data-en="No account, no ads. Camera images and body data stay on your iPhone. Your workouts are backed up to your own iCloud. You can turn that off at any time.">Kein Konto, keine Werbung. Kamerabilder und Körperdaten bleiben auf deinem iPhone. Deine Trainings werden in deiner eigenen iCloud gesichert. Das kannst du jederzeit abschalten.</p>
+          <p class="kicker" data-en="Private" data-fr="Vie privée">Privat</p>
+          <p data-en="No account, no ads. Camera images and body data stay on your iPhone. Your workouts are backed up to your own iCloud. You can turn that off at any time." data-fr="Sans compte, sans pub. Les images de la caméra et les données corporelles restent sur ton iPhone. Tes entraînements sont sauvegardés dans ton propre iCloud. Tu peux désactiver cette sauvegarde à tout moment.">Kein Konto, keine Werbung. Kamerabilder und Körperdaten bleiben auf deinem iPhone. Deine Trainings werden in deiner eigenen iCloud gesichert. Das kannst du jederzeit abschalten.</p>
         </div>
       </div>
     </section>
@@ -384,91 +399,93 @@ if(l==='en'||(navigator.language||'').toLowerCase().indexOf('de')!==0)location.r
 
   <section class="s s1" id="bewertungen">
     <section class="reviews" aria-labelledby="reviews-h">
-      <div class="h2wrap"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--brand1)"/><stop offset="1" style="stop-color:var(--brand2)"/></linearGradient></defs><path fill="url(#g1)" d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg><h2 id="reviews-h" data-en="What people say about PushForm">Was andere über PushForm sagen</h2></div>
+      <div class="h2wrap"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--brand1)"/><stop offset="1" style="stop-color:var(--brand2)"/></linearGradient></defs><path fill="url(#g1)" d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg><h2 id="reviews-h" data-en="What people say about PushForm" data-fr="Ce qu’on dit de PushForm">Was andere über PushForm sagen</h2></div>
       <p class="score">
         <span class="stars" aria-hidden="true">★★★★★</span>
-        <strong data-en="4.8 out of 5 stars">4,8 von 5 Sternen</strong>
-        <span data-en="on the App Store · as of Nov 30, 2026">im App Store · Stand 30.11.2026</span>
+        <strong data-en="4.8 out of 5 stars" data-fr="4,8 étoiles sur 5">4,8 von 5 Sternen</strong>
+        <span data-en="on the App Store · as of Nov 30, 2026" data-fr="sur l’App Store · au 30 novembre 2026">im App Store · Stand 30.11.2026</span>
       </p>
       <!-- Englische Seite: die englische Bewertung aus den USA zuerst (data-en tauscht den ganzen Block). -->
       <div class="quotes reveal" data-en="        <figure class=&quot;card&quot;><blockquote><p class=&quot;rt&quot; lang=&quot;en&quot;>Bets app ever</p><p lang=&quot;en&quot;>“I did 209 pushups in 21 mins with this app”</p></blockquote><figcaption><span class=&quot;nw&quot;><span aria-hidden=&quot;true&quot;>★★★★★</span><span class=&quot;vh&quot;>5 out of 5 stars</span> · Nov 2026</span><span class=&quot;src&quot;>App Store review</span></figcaption></figure>
         <figure class=&quot;card&quot;><blockquote><p class=&quot;rt&quot; lang=&quot;de&quot;>Eine super App um Liegestützen zu trainieren!</p><p lang=&quot;de&quot;>„Die automatische Erkennung der Wiederholungen funktioniert sehr zuverlässig, insbesondere seit dem letzten Update. … Ich finde super, dass man die App ohne Anmeldung nutzen kann …“</p></blockquote><figcaption><span class=&quot;nw&quot;><span aria-hidden=&quot;true&quot;>★★★★★</span><span class=&quot;vh&quot;>5 out of 5 stars</span> · Aug 2026</span><span class=&quot;src&quot;>App Store review in German</span></figcaption></figure>
-        <figure class=&quot;card&quot;><blockquote><p class=&quot;rt&quot; lang=&quot;de&quot;>Starke App um in Form zu kommen!</p><p lang=&quot;de&quot;>„Endlich eine geniale und übersichtliche App um die eigene Leistung bei den Liegestützen zu tracken! So wird man motiviert jeden Tag etwas zu tun …“</p></blockquote><figcaption><span class=&quot;nw&quot;><span aria-hidden=&quot;true&quot;>★★★★★</span><span class=&quot;vh&quot;>5 out of 5 stars</span> · Jul 2026</span><span class=&quot;src&quot;>App Store review in German</span></figcaption></figure>">
-        <figure class="card"><blockquote><p class="rt" lang="de">Eine super App um Liegestützen zu trainieren!</p><p lang="de">„Die automatische Erkennung der Wiederholungen funktioniert sehr zuverlässig, insbesondere seit dem letzten Update. … Ich finde super, dass man die App ohne Anmeldung nutzen kann …“</p></blockquote><figcaption data-en="<span class=&quot;nw&quot;><span aria-hidden=&quot;true&quot;>★★★★★</span><span class=&quot;vh&quot;>5 out of 5 stars</span> · Aug 2026</span><span class=&quot;src&quot;>App Store review in German</span>"><span class="nw"><span aria-hidden="true">★★★★★</span><span class="vh">5 von 5 Sternen</span> · August 2026</span><span class="src">App-Store-Bewertung</span></figcaption></figure>
-        <figure class="card"><blockquote><p class="rt" lang="de">Starke App um in Form zu kommen!</p><p lang="de">„Endlich eine geniale und übersichtliche App um die eigene Leistung bei den Liegestützen zu tracken! So wird man motiviert jeden Tag etwas zu tun …“</p></blockquote><figcaption data-en="<span class=&quot;nw&quot;><span aria-hidden=&quot;true&quot;>★★★★★</span><span class=&quot;vh&quot;>5 out of 5 stars</span> · Jul 2026</span><span class=&quot;src&quot;>App Store review in German</span>"><span class="nw"><span aria-hidden="true">★★★★★</span><span class="vh">5 von 5 Sternen</span> · Juli 2026</span><span class="src">App-Store-Bewertung</span></figcaption></figure>
-        <figure class="card"><blockquote><p class="rt" lang="de">Klasse App zum pushen</p><p lang="de">„Für mich hat sich ein Ehrgeiz entwickelt wieviel schaffe ich und auch das ich meinen eigenen körperlichen Verlauf betrachten kann.“</p></blockquote><figcaption data-en="<span class=&quot;nw&quot;><span aria-hidden=&quot;true&quot;>★★★★★</span><span class=&quot;vh&quot;>5 out of 5 stars</span> · Jul 2026</span><span class=&quot;src&quot;>App Store review in German</span>"><span class="nw"><span aria-hidden="true">★★★★★</span><span class="vh">5 von 5 Sternen</span> · Juli 2026</span><span class="src">App-Store-Bewertung</span></figcaption></figure>
+        <figure class=&quot;card&quot;><blockquote><p class=&quot;rt&quot; lang=&quot;de&quot;>Starke App um in Form zu kommen!</p><p lang=&quot;de&quot;>„Endlich eine geniale und übersichtliche App um die eigene Leistung bei den Liegestützen zu tracken! So wird man motiviert jeden Tag etwas zu tun …“</p></blockquote><figcaption><span class=&quot;nw&quot;><span aria-hidden=&quot;true&quot;>★★★★★</span><span class=&quot;vh&quot;>5 out of 5 stars</span> · Jul 2026</span><span class=&quot;src&quot;>App Store review in German</span></figcaption></figure>" data-fr="        <figure class=&quot;card&quot;><blockquote><p class=&quot;rt&quot; lang=&quot;en&quot;>Bets app ever</p><p lang=&quot;en&quot;>“I did 209 pushups in 21 mins with this app”</p></blockquote><figcaption><span class=&quot;nw&quot;><span aria-hidden=&quot;true&quot;>★★★★★</span><span class=&quot;vh&quot;>5 étoiles sur 5</span> · novembre 2026</span><span class=&quot;src&quot;>Avis App Store en anglais</span></figcaption></figure>
+        <figure class=&quot;card&quot;><blockquote><p class=&quot;rt&quot; lang=&quot;de&quot;>Eine super App um Liegestützen zu trainieren!</p><p lang=&quot;de&quot;>„Die automatische Erkennung der Wiederholungen funktioniert sehr zuverlässig, insbesondere seit dem letzten Update. … Ich finde super, dass man die App ohne Anmeldung nutzen kann …“</p></blockquote><figcaption><span class=&quot;nw&quot;><span aria-hidden=&quot;true&quot;>★★★★★</span><span class=&quot;vh&quot;>5 étoiles sur 5</span> · août 2026</span><span class=&quot;src&quot;>Avis App Store en allemand</span></figcaption></figure>
+        <figure class=&quot;card&quot;><blockquote><p class=&quot;rt&quot; lang=&quot;de&quot;>Starke App um in Form zu kommen!</p><p lang=&quot;de&quot;>„Endlich eine geniale und übersichtliche App um die eigene Leistung bei den Liegestützen zu tracken! So wird man motiviert jeden Tag etwas zu tun …“</p></blockquote><figcaption><span class=&quot;nw&quot;><span aria-hidden=&quot;true&quot;>★★★★★</span><span class=&quot;vh&quot;>5 étoiles sur 5</span> · juillet 2026</span><span class=&quot;src&quot;>Avis App Store en allemand</span></figcaption></figure>">
+        <figure class="card"><blockquote><p class="rt" lang="de">Eine super App um Liegestützen zu trainieren!</p><p lang="de">„Die automatische Erkennung der Wiederholungen funktioniert sehr zuverlässig, insbesondere seit dem letzten Update. … Ich finde super, dass man die App ohne Anmeldung nutzen kann …“</p></blockquote><figcaption data-en="<span class=&quot;nw&quot;><span aria-hidden=&quot;true&quot;>★★★★★</span><span class=&quot;vh&quot;>5 out of 5 stars</span> · Aug 2026</span><span class=&quot;src&quot;>App Store review in German</span>" data-fr="<span class=&quot;nw&quot;><span aria-hidden=&quot;true&quot;>★★★★★</span><span class=&quot;vh&quot;>5 étoiles sur 5</span> · août 2026</span><span class=&quot;src&quot;>Avis App Store en allemand</span>"><span class="nw"><span aria-hidden="true">★★★★★</span><span class="vh">5 von 5 Sternen</span> · August 2026</span><span class="src">App-Store-Bewertung</span></figcaption></figure>
+        <figure class="card"><blockquote><p class="rt" lang="de">Starke App um in Form zu kommen!</p><p lang="de">„Endlich eine geniale und übersichtliche App um die eigene Leistung bei den Liegestützen zu tracken! So wird man motiviert jeden Tag etwas zu tun …“</p></blockquote><figcaption data-en="<span class=&quot;nw&quot;><span aria-hidden=&quot;true&quot;>★★★★★</span><span class=&quot;vh&quot;>5 out of 5 stars</span> · Jul 2026</span><span class=&quot;src&quot;>App Store review in German</span>" data-fr="<span class=&quot;nw&quot;><span aria-hidden=&quot;true&quot;>★★★★★</span><span class=&quot;vh&quot;>5 étoiles sur 5</span> · juillet 2026</span><span class=&quot;src&quot;>Avis App Store en allemand</span>"><span class="nw"><span aria-hidden="true">★★★★★</span><span class="vh">5 von 5 Sternen</span> · Juli 2026</span><span class="src">App-Store-Bewertung</span></figcaption></figure>
+        <figure class="card"><blockquote><p class="rt" lang="de">Klasse App zum pushen</p><p lang="de">„Für mich hat sich ein Ehrgeiz entwickelt wieviel schaffe ich und auch das ich meinen eigenen körperlichen Verlauf betrachten kann.“</p></blockquote><figcaption data-en="<span class=&quot;nw&quot;><span aria-hidden=&quot;true&quot;>★★★★★</span><span class=&quot;vh&quot;>5 out of 5 stars</span> · Jul 2026</span><span class=&quot;src&quot;>App Store review in German</span>" data-fr="<span class=&quot;nw&quot;><span aria-hidden=&quot;true&quot;>★★★★★</span><span class=&quot;vh&quot;>5 étoiles sur 5</span> · juillet 2026</span><span class=&quot;src&quot;>Avis App Store en allemand</span>"><span class="nw"><span aria-hidden="true">★★★★★</span><span class="vh">5 von 5 Sternen</span> · Juli 2026</span><span class="src">App-Store-Bewertung</span></figcaption></figure>
       </div>
-      <p class="note" data-en='Average and quotes are taken from the App Store, quoted verbatim and without names; we show a selection. Only people who downloaded the app can rate it there; PushForm does not check the ratings beyond that. <a href="https://apps.apple.com/app/pushform-push-up-tracker/id6785243655?see-all=reviews">All ratings on the App Store</a>'>Durchschnitt und Zitate stammen aus dem App Store, wörtlich und ohne Namen; gezeigt wird eine Auswahl. Bewerten kann dort nur, wer die App geladen hat; darüber hinaus prüft PushForm die Bewertungen nicht. <a href="https://apps.apple.com/de/app/pushform-push-up-tracker/id6785243655?see-all=reviews">Alle Bewertungen im App Store</a></p>
+      <p class="note" data-en='Average and quotes are taken from the App Store, quoted verbatim and without names; we show a selection. Only people who downloaded the app can rate it there; PushForm does not check the ratings beyond that. <a href="https://apps.apple.com/app/pushform-push-up-tracker/id6785243655?see-all=reviews">All ratings on the App Store</a>' data-fr='La moyenne et les citations proviennent de l’App Store. Les citations sont reprises mot pour mot, sans le nom de leurs auteurs ; nous en présentons une sélection. Seules les personnes qui ont téléchargé l’app peuvent la noter sur l’App Store ; PushForm ne vérifie pas les notes au-delà de cela. <a href="https://apps.apple.com/app/pushform-push-up-tracker/id6785243655?see-all=reviews">Tous les avis sur l’App Store</a>'>Durchschnitt und Zitate stammen aus dem App Store, wörtlich und ohne Namen; gezeigt wird eine Auswahl. Bewerten kann dort nur, wer die App geladen hat; darüber hinaus prüft PushForm die Bewertungen nicht. <a href="https://apps.apple.com/de/app/pushform-push-up-tracker/id6785243655?see-all=reviews">Alle Bewertungen im App Store</a></p>
     </section>
   </section>
 
   <section class="s s3">
     <section class="faq" id="fragen">
-      <div class="h2wrap"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--brand1)"/><stop offset="1" style="stop-color:var(--brand2)"/></linearGradient></defs><path fill="url(#g2)" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path fill="#fff" d="M11.1 13.2v-.4c0-1 .4-1.5 1.2-2.1.6-.4.9-.7.9-1.2 0-.6-.5-1-1.2-1-.8 0-1.3.5-1.3 1.2H9c0-1.7 1.2-2.8 3-2.8 1.8 0 3 1 3 2.5 0 1-.5 1.6-1.4 2.2-.6.4-.8.7-.8 1.2v.4h-1.7zm.9 3a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2z"/></svg><h2 data-en="Frequently asked questions">Häufige Fragen</h2></div>
+      <div class="h2wrap"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--brand1)"/><stop offset="1" style="stop-color:var(--brand2)"/></linearGradient></defs><path fill="url(#g2)" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path fill="#fff" d="M11.1 13.2v-.4c0-1 .4-1.5 1.2-2.1.6-.4.9-.7.9-1.2 0-.6-.5-1-1.2-1-.8 0-1.3.5-1.3 1.2H9c0-1.7 1.2-2.8 3-2.8 1.8 0 3 1 3 2.5 0 1-.5 1.6-1.4 2.2-.6.4-.8.7-.8 1.2v.4h-1.7zm.9 3a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2z"/></svg><h2 data-en="Frequently asked questions" data-fr="Questions fréquentes">Häufige Fragen</h2></div>
       <details>
-        <summary data-en="How does PushForm count push-ups?">Wie zählt PushForm Liegestütze?</summary>
-        <p data-en="With your iPhone’s camera. The app follows your body position and counts every rep as you go. Everything is processed on your device. No images or video are stored or sent anywhere.">Mit der Kamera deines iPhones. Die App erkennt deine Körperhaltung und zählt jede Wiederholung live mit. Ausgewertet wird alles auf dem Gerät. Bilder oder Videos werden weder gespeichert noch übertragen.</p>
+        <summary data-en="How does PushForm count push-ups?" data-fr="Comment PushForm compte-t-il les pompes ?">Wie zählt PushForm Liegestütze?</summary>
+        <p data-en="With your iPhone’s camera. The app follows your body position and counts every rep as you go. Everything is processed on your device. No images or video are stored or sent anywhere." data-fr="Avec la caméra de ton iPhone. L’app détecte la position de ton corps et compte chaque répétition en direct. Tout est analysé sur l’appareil. Aucune image ni vidéo n’est enregistrée ni transmise.">Mit der Kamera deines iPhones. Die App erkennt deine Körperhaltung und zählt jede Wiederholung live mit. Ausgewertet wird alles auf dem Gerät. Bilder oder Videos werden weder gespeichert noch übertragen.</p>
       </details>
       <details>
-        <summary data-en="How much does PushForm cost?">Was kostet PushForm?</summary>
-        <p data-en="Nothing. PushForm is free and has no ads.">Nichts. PushForm ist kostenlos und zeigt keine Werbung.</p>
+        <summary data-en="How much does PushForm cost?" data-fr="Combien coûte PushForm ?">Was kostet PushForm?</summary>
+        <p data-en="Nothing. PushForm is free and has no ads." data-fr="Rien. PushForm est gratuit et n’affiche aucune publicité.">Nichts. PushForm ist kostenlos und zeigt keine Werbung.</p>
       </details>
       <details>
-        <summary data-en="Do I need an account?">Brauche ich ein Konto?</summary>
-        <p data-en="No, you can get started without signing up. For workout backups and the weekly challenge, the app uses the iCloud account you’re already signed in with on your iPhone.">Nein, du kannst ohne Registrierung loslegen. Für die Sicherung deiner Trainings und für die Wochen-Challenge nutzt die App das iCloud-Konto, mit dem du auf deinem iPhone angemeldet bist.</p>
+        <summary data-en="Do I need an account?" data-fr="Ai-je besoin d’un compte ?">Brauche ich ein Konto?</summary>
+        <p data-en="No, you can get started without signing up. For workout backups and the weekly challenge, the app uses the iCloud account you’re already signed in with on your iPhone." data-fr="Non, tu peux commencer sans inscription. Pour sauvegarder tes entraînements et pour le défi hebdomadaire, l’app utilise le compte iCloud déjà configuré sur ton iPhone.">Nein, du kannst ohne Registrierung loslegen. Für die Sicherung deiner Trainings und für die Wochen-Challenge nutzt die App das iCloud-Konto, mit dem du auf deinem iPhone angemeldet bist.</p>
       </details>
       <details>
-        <summary data-en="What is the weekly challenge?">Was ist die Wochen-Challenge?</summary>
-        <p data-en="An optional leaderboard that resets every week. You compete under a nickname in one of six leagues and can move up or down. Only push-ups the camera counted are scored.">Eine freiwillige Rangliste, die jede Woche neu startet. Du trittst unter einem Fantasienamen in einer von sechs Ligen an und kannst auf- oder absteigen. Gewertet werden nur Liegestütze, die die Kamera gezählt hat.</p>
+        <summary data-en="What is the weekly challenge?" data-fr="Qu’est-ce que le défi hebdomadaire ?">Was ist die Wochen-Challenge?</summary>
+        <p data-en="An optional leaderboard that resets every week. You compete under a nickname in one of six leagues and can move up or down. Only push-ups the camera counted are scored." data-fr="Un classement facultatif qui repart à zéro chaque semaine. Tu y participes sous un pseudo, dans l’une des six ligues, et tu peux monter ou descendre de ligue. Seules les pompes comptées par la caméra sont retenues.">Eine freiwillige Rangliste, die jede Woche neu startet. Du trittst unter einem Fantasienamen in einer von sechs Ligen an und kannst auf- oder absteigen. Gewertet werden nur Liegestütze, die die Kamera gezählt hat.</p>
       </details>
       <details>
-        <summary data-en="Which devices does PushForm run on?">Auf welchen Geräten läuft PushForm?</summary>
-        <p data-en="On iPhone with iOS 17 or later. That includes iPhone Duo, folded or unfolded. The app is available in German and English.">Auf dem iPhone mit iOS 17 oder neuer. Das gilt auch für das iPhone Duo, zugeklappt und aufgeklappt. Die App gibt es auf Deutsch und Englisch.</p>
+        <summary data-en="Which devices does PushForm run on?" data-fr="Sur quels appareils PushForm fonctionne-t-il ?">Auf welchen Geräten läuft PushForm?</summary>
+        <p data-en="On iPhone with iOS 17 or later. That includes iPhone Duo, folded or unfolded. The app is available in English, German and French." data-fr="Sur iPhone avec iOS 17 ou version ultérieure. Cela vaut aussi pour l’iPhone Duo, plié ou déplié. L’app est disponible en français, en allemand et en anglais.">Auf dem iPhone mit iOS 17 oder neuer. Das gilt auch für das iPhone Duo, zugeklappt und aufgeklappt. Die App gibt es auf Deutsch, Englisch und Französisch.</p>
       </details>
       <details>
-        <summary data-en="What happens to my data?">Was passiert mit meinen Daten?</summary>
-        <p data-en="Camera images and body data stay on your iPhone. Your workouts are backed up to your own iCloud. You can turn that off at any time. If you take part in the weekly challenge, other participants see your nickname with your color, your league and your push-ups per day of the week. You can turn off the pseudonymous usage statistics (e.g. reps per workout) in Settings under “Usage statistics”. You’ll find the details in the <a href=&quot;privacy.html&quot;>Privacy Policy</a>.">Kamerabilder und Körperdaten bleiben auf deinem iPhone. Deine Trainings werden in deiner eigenen iCloud gesichert. Das kannst du jederzeit abschalten. Nimmst du an der Wochen-Challenge teil, sehen andere Teilnehmende deinen Fantasienamen mit deiner Farbe, deine Liga und deine Liegestütze je Tag der Woche. Die pseudonyme Nutzungsstatistik (z. B. Wiederholungen pro Training) kannst du in den Einstellungen unter „Nutzungsstatistik“ abschalten. Mehr dazu steht in der <a href="privacy.html">Datenschutzerklärung</a>.</p>
+        <summary data-en="What happens to my data?" data-fr="Que deviennent mes données ?">Was passiert mit meinen Daten?</summary>
+        <p data-en="Camera images and body data stay on your iPhone. Your workouts are backed up to your own iCloud. You can turn that off at any time. If you take part in the weekly challenge, other participants see your nickname with your color, your league and your push-ups per day of the week. You can turn off the pseudonymous usage statistics (e.g. reps per workout) in Settings under “Usage statistics”. You’ll find the details in the <a href=&quot;privacy.html&quot;>Privacy Policy</a>." data-fr="Les images de la caméra et les données corporelles restent sur ton iPhone. Tes entraînements sont sauvegardés dans ton propre iCloud. Tu peux désactiver cette sauvegarde à tout moment. Si tu participes au défi hebdomadaire, les autres participants voient ton pseudo avec ta couleur, ta ligue et ton nombre de pompes pour chaque jour de la semaine. Tu peux désactiver les statistiques d’utilisation pseudonymisées (p. ex. le nombre de répétitions par entraînement) dans les Réglages, sous « Statistiques d’utilisation ». Pour en savoir plus, consulte la <a href=&quot;privacy.html&quot;>politique de confidentialité</a>.">Kamerabilder und Körperdaten bleiben auf deinem iPhone. Deine Trainings werden in deiner eigenen iCloud gesichert. Das kannst du jederzeit abschalten. Nimmst du an der Wochen-Challenge teil, sehen andere Teilnehmende deinen Fantasienamen mit deiner Farbe, deine Liga und deine Liegestütze je Tag der Woche. Die pseudonyme Nutzungsstatistik (z. B. Wiederholungen pro Training) kannst du in den Einstellungen unter „Nutzungsstatistik“ abschalten. Mehr dazu steht in der <a href="privacy.html">Datenschutzerklärung</a>.</p>
       </details>
       <details>
-        <summary data-en="How do I delete my data?">Wie lösche ich meine Daten?</summary>
-        <p data-en="In Statistics → All workouts, you can delete individual workouts, or delete all of them at once with “Edit” → “Delete all” (optionally including the Apple Health entries). While iCloud Sync is on, deletions are applied to your iCloud as well. If you only delete the app, your iCloud data and – if you take part – your challenge data remain; see the two questions below.">Unter Statistiken → Alle Trainings löschst du einzelne Trainings oder über „Bearbeiten“ → „Alle löschen“ alle auf einmal – auf Wunsch inkl. der Apple-Health-Einträge. Ist die iCloud-Synchronisation an, wird das Löschen auch in deiner iCloud übernommen. Löschst du nur die App, bleiben deine iCloud-Daten und – falls du teilnimmst – deine Challenge-Angaben erhalten; siehe die beiden Fragen unten.</p>
+        <summary data-en="How do I delete my data?" data-fr="Comment supprimer mes données ?">Wie lösche ich meine Daten?</summary>
+        <p data-en="In Statistics → All workouts, you can delete individual workouts, or delete all of them at once with “Edit” → “Delete all” (optionally including the Apple Health entries). While iCloud Sync is on, deletions are applied to your iCloud as well. If you only delete the app, your iCloud data and – if you take part – your challenge data remain; see the two questions below." data-fr="Dans Statistiques → Tous les entraînements, tu peux supprimer des entraînements un par un, ou tous d’un coup avec « Modifier » → « Tout supprimer » (si tu le souhaites, y compris les entrées de l’app Santé). Si la synchronisation iCloud est activée, les suppressions s’appliquent aussi à ton iCloud. Si tu supprimes seulement l’app, tes données iCloud et – si tu participes – tes données du défi sont conservées ; voir les deux questions ci-dessous.">Unter Statistiken → Alle Trainings löschst du einzelne Trainings oder über „Bearbeiten“ → „Alle löschen“ alle auf einmal – auf Wunsch inkl. der Apple-Health-Einträge. Ist die iCloud-Synchronisation an, wird das Löschen auch in deiner iCloud übernommen. Löschst du nur die App, bleiben deine iCloud-Daten und – falls du teilnimmst – deine Challenge-Angaben erhalten; siehe die beiden Fragen unten.</p>
       </details>
       <details>
-        <summary data-en="What about my iCloud data?">Was passiert mit den iCloud-Daten?</summary>
-        <p data-en="While iCloud Sync is on, your workout data is also stored in your iCloud. Deleting the app does not remove it automatically – delete it in Settings by turning off “iCloud Sync” and choosing “Delete from iCloud”. If sync is still on for another device, turn it off there as well, otherwise that device uploads the data again.">Ist die iCloud-Synchronisation eingeschaltet, liegen deine Trainingsdaten auch in deiner iCloud. Das Löschen der App entfernt diese nicht automatisch – du löschst sie in den Einstellungen, indem du „iCloud-Synchronisation“ ausschaltest und „Aus iCloud löschen“ wählst. Ist die Synchronisation auf einem weiteren Gerät noch an, schalte sie dort ebenfalls aus, sonst lädt es die Daten wieder hoch.</p>
+        <summary data-en="What about my iCloud data?" data-fr="Que deviennent les données iCloud ?">Was passiert mit den iCloud-Daten?</summary>
+        <p data-en="While iCloud Sync is on, your workout data is also stored in your iCloud. Deleting the app does not remove it automatically – delete it in Settings by turning off “iCloud Sync” and choosing “Delete from iCloud”. If sync is still on for another device, turn it off there as well, otherwise that device uploads the data again." data-fr="Si la synchronisation iCloud est activée, tes données d’entraînement sont aussi stockées dans ton iCloud. Supprimer l’app ne les efface pas automatiquement : supprime-les dans les Réglages en désactivant « Synchronisation iCloud » puis en choisissant « Supprimer d’iCloud ». Si la synchronisation est encore activée sur un autre appareil, désactive-la aussi sur cet autre appareil, sinon il renverra les données vers ton iCloud.">Ist die iCloud-Synchronisation eingeschaltet, liegen deine Trainingsdaten auch in deiner iCloud. Das Löschen der App entfernt diese nicht automatisch – du löschst sie in den Einstellungen, indem du „iCloud-Synchronisation“ ausschaltest und „Aus iCloud löschen“ wählst. Ist die Synchronisation auf einem weiteren Gerät noch an, schalte sie dort ebenfalls aus, sonst lädt es die Daten wieder hoch.</p>
       </details>
       <details>
-        <summary data-en="How do I leave the weekly challenge and delete my challenge data?">Wie verlasse ich die Wochen-Challenge und lösche meine Challenge-Daten?</summary>
-        <p data-en="On the Challenges tab via your profile. This deletes your profile immediately, along with your older weekly scores; the scores of the current and the previous week stay on the leaderboards for those two weeks under your nickname until we delete them in our regular cleanup: weekly scores after 13 weeks, profiles after six months of inactivity (the cleanup runs once a month). This also applies if you delete the app without leaving the challenge. If you want your challenge data removed right away, leave the challenge in the app before you delete the app – we cannot reliably match entries to a person.">Im Challenges-Reiter über dein Profil. Dabei wird dein Profil sofort gelöscht, ebenso deine älteren Wochenstände; die Wochenstände der laufenden und der letzten Woche bleiben unter deinem Fantasienamen in der Rangliste dieser beiden Wochen stehen, bis wir sie beim regelmäßigen Aufräumen löschen: Wochenstände nach 13 Wochen, Profile nach sechs Monaten ohne Nutzung (das Aufräumen läuft einmal im Monat). Das gilt auch, wenn du die App löschst, ohne die Challenge zu verlassen. Wenn deine Challenge-Daten sofort entfernt werden sollen, verlasse die Challenge in der App, bevor du die App löschst – wir können die Einträge keiner Person sicher zuordnen.</p>
+        <summary data-en="How do I leave the weekly challenge and delete my challenge data?" data-fr="Comment quitter le défi hebdomadaire et supprimer mes données du défi ?">Wie verlasse ich die Wochen-Challenge und lösche meine Challenge-Daten?</summary>
+        <p data-en="On the Challenges tab via your profile. This deletes your profile immediately, along with your older weekly scores; the scores of the current and the previous week stay on the leaderboards for those two weeks under your nickname until we delete them in our regular cleanup: weekly scores after 13 weeks, profiles after six months of inactivity (the cleanup runs once a month). This also applies if you delete the app without leaving the challenge. If you want your challenge data removed right away, leave the challenge in the app before you delete the app – we cannot reliably match entries to a person." data-fr="Dans l’onglet Défis, via ton profil. Ton profil est alors supprimé immédiatement, ainsi que tes scores hebdomadaires plus anciens ; les scores de la semaine en cours et de la semaine précédente restent affichés sous ton pseudo dans les classements de ces deux semaines, jusqu’à ce que nous les supprimions lors de notre nettoyage régulier : scores hebdomadaires après 13 semaines, profils après six mois d’inactivité (le nettoyage a lieu une fois par mois). Cela vaut aussi si tu supprimes l’app sans quitter le défi. Si tu veux que tes données du défi soient effacées tout de suite, quitte le défi dans l’app avant de la supprimer – nous ne pouvons pas associer les entrées à une personne de manière fiable.">Im Challenges-Reiter über dein Profil. Dabei wird dein Profil sofort gelöscht, ebenso deine älteren Wochenstände; die Wochenstände der laufenden und der letzten Woche bleiben unter deinem Fantasienamen in der Rangliste dieser beiden Wochen stehen, bis wir sie beim regelmäßigen Aufräumen löschen: Wochenstände nach 13 Wochen, Profile nach sechs Monaten ohne Nutzung (das Aufräumen läuft einmal im Monat). Das gilt auch, wenn du die App löschst, ohne die Challenge zu verlassen. Wenn deine Challenge-Daten sofort entfernt werden sollen, verlasse die Challenge in der App, bevor du die App löschst – wir können die Einträge keiner Person sicher zuordnen.</p>
       </details>
     </section>
     <div class="more card reveal">
       <svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--brand1)"/><stop offset="1" style="stop-color:var(--brand2)"/></linearGradient></defs><path fill="url(#g3)" d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v9a2.5 2.5 0 0 1-2.5 2.5H13l-4.5 4v-4h-3A2.5 2.5 0 0 1 3 14.5z"/><path fill="#fff" d="M7 8.2h10v1.6H7zm0 3.2h7v1.6H7z"/></svg>
-      <h3 data-en="Still have questions?">Noch Fragen?</h3>
-      <p data-en="Questions, feedback or a problem with the app? Just write to us – we’re happy to help.">Ob Frage, Feedback oder ein Problem mit der App: Schreib uns einfach, wir helfen gern weiter.</p>
-      <a class="btn" href="mailto:pushform@icloud.com" data-en="Send an email">E-Mail schreiben</a>
+      <h3 data-en="Still have questions?" data-fr="D’autres questions ?">Noch Fragen?</h3>
+      <p data-en="Questions, feedback or a problem with the app? Just write to us – we’re happy to help." data-fr="Une question, un retour ou un problème avec l’app ? N’hésite pas à nous écrire, nous t’aiderons avec plaisir.">Ob Frage, Feedback oder ein Problem mit der App: Schreib uns einfach, wir helfen gern weiter.</p>
+      <a class="btn" href="mailto:pushform@icloud.com" data-en="Send an email" data-fr="Envoyer un e-mail">E-Mail schreiben</a>
     </div>
   </section>
 </main>
 <footer class="site site-foot">
       © 2026 PushForm
       <div class="row">
-        <a href="index.html" data-en="Home">Start</a> ·
-        <a href="privacy.html" data-en="Privacy">Datenschutz</a> ·
-        <a href="terms.html" data-en="Terms">Nutzungsbedingungen</a> ·
-        <a href="impressum.html" data-en="Legal notice">Impressum</a>
+        <a href="index.html" data-en="Home" data-fr="Accueil">Start</a> ·
+        <a href="privacy.html" data-en="Privacy" data-fr="Confidentialité">Datenschutz</a> ·
+        <a href="terms.html" data-en="Terms" data-fr="Conditions d’utilisation">Nutzungsbedingungen</a> ·
+        <a href="impressum.html" data-en="Legal notice" data-fr="Mentions légales">Impressum</a>
       </div>
     </footer>
 
-<aside class="dlbar" aria-label="App laden" data-en-label="Get the app">
+<aside class="dlbar" aria-label="App laden" data-en-label="Get the app" data-fr-label="Télécharger l’app">
   <img src="media/pushform-app-icon.jpg" alt="" width="40" height="40">
-  <div class="dlt"><strong data-en="PushForm: Push-Up Tracker">PushForm: Liegestütze-Zähler</strong><span data-en="Camera Rep Counter &amp; Challenge">Tracker mit Kamera &amp; Challenge</span></div>
-  <a class="dlget" href="https://apps.apple.com/app/pushform-push-up-tracker/id6785243655" data-en="Get">Laden</a>
-  <button type="button" class="dlx" aria-label="Schließen" data-en-label="Close">×</button>
+  <div class="dlt"><strong data-en="PushForm: Push-Up Tracker" data-fr="PushForm : compteur de pompes">PushForm: Liegestütze-Zähler</strong><span data-en="Camera Rep Counter &amp; Challenge" data-fr="Comptage par caméra &amp;amp; défi">Tracker mit Kamera &amp; Challenge</span></div>
+  <a class="dlget" href="https://apps.apple.com/app/pushform-push-up-tracker/id6785243655" data-en="Get" data-fr="Obtenir">Laden</a>
+  <button type="button" class="dlx" aria-label="Schließen" data-en-label="Close" data-fr-label="Fermer">×</button>
 </aside>
 
-<dialog class="lightbox" aria-label="Vergrößertes Bild" data-en-label="Enlarged image">
-  <button type="button" class="close" aria-label="Schließen" data-en-label="Close">×</button>
+<dialog class="lightbox" aria-label="Vergrößertes Bild" data-en-label="Enlarged image" data-fr-label="Image agrandie">
+  <button type="button" class="close" aria-label="Schließen" data-en-label="Close" data-fr-label="Fermer">×</button>
   <img alt="">
 </dialog>
 <script>
@@ -485,10 +502,7 @@ if(l==='en'||(navigator.language||'').toLowerCase().indexOf('de')!==0)location.r
   d.addEventListener('click',function(){ d.close(); });
 })();
 </script>
-<script>
-// Die gewaehlte Sprache merken, damit die Startseite nicht zurueckleitet.
-document.querySelectorAll('.langsw a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('pf_lang',a.getAttribute('data-lang'));}catch(e){}});});
-</script>
+<script src="sprachmenue.js?v=20261206a"></script>
 <script>
 (function(){
   var els=document.querySelectorAll('.reveal, .stage');

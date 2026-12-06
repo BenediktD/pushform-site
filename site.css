@@ -50,13 +50,13 @@ header.site { position: sticky; top: 0; z-index: 40; background: var(--bg1);
 .topnav a { color: var(--body); text-decoration: none; font-size: .88rem; font-weight: 500; padding: 8px 0; }
 .topnav a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
 .topnav a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
-.topnav + .langsw { margin-left: 18px; }
+.topnav + .langsw, .topnav + .langmenu { margin-left: 18px; }
 @media (max-width: 48em) {
   html { scroll-padding-top: 7.5rem; }
   .topbar { flex-wrap: wrap; row-gap: 2px; }
   .topnav { order: 3; width: 100%; margin-left: 0; justify-content: center; gap: 0 12px; }
   .topnav a { padding: 10px 5px; font-size: .85rem; }
-  .topnav + .langsw { margin-left: auto; }
+  .topnav + .langsw, .topnav + .langmenu { margin-left: auto; }
 }
 
 /* Sprach-Umschalter im Stil eines iOS-Segmentschalters */
@@ -71,6 +71,35 @@ html:not(.js) .langsw:not(nav) { display: none; }   /* Knoepfe brauchen das Skri
 .langsw button:focus-visible, .langsw a:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
 @media (prefers-reduced-motion: reduce) { .langsw button, .langsw a { transition: none; } }
 @media (max-width: 48em) { .langsw button, .langsw a { min-height: 44px; } }
+
+/* Sprachmenue der Startseite: ein Knopf (Globus + Kuerzel), der die Sprachen
+   aufklappt – bleibt schmal, egal wie viele Sprachen dazukommen. Laeuft ohne
+   Skript (details/summary); das Skript schliesst es nur bei Klick daneben/Esc. */
+.langmenu { margin-left: auto; position: relative; }
+.langmenu summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px;
+                    border-radius: 10px; background: var(--seg-track); color: var(--body); font-size: .8rem; font-weight: 700;
+                    cursor: pointer; user-select: none; -webkit-user-select: none; }
+.langmenu summary::-webkit-details-marker { display: none; }
+.langmenu summary::after { content: ""; width: 6px; height: 6px; margin: -3px 2px 0 2px; border-right: 2px solid currentColor;
+                           border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .2s ease; }
+.langmenu details[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.langmenu summary:hover { color: var(--text); }
+.langmenu summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.langmenu .globe { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.langmenu ul { position: absolute; right: 0; top: calc(100% + 6px); z-index: 45; margin: 0; padding: 6px; list-style: none;
+               min-width: min(11rem, calc(100vw - 24px)); max-width: calc(100vw - 24px);
+               max-height: calc(100vh - 6rem); overflow-y: auto; background: var(--card); border-radius: 12px;
+               box-shadow: var(--edge), 0 12px 32px -8px rgba(0,0,0,.28); }
+.langmenu a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; padding: 6px 12px;
+              border-radius: 8px; color: var(--body); text-decoration: none; font-size: .9rem; font-weight: 500; }
+.langmenu a:hover { background: var(--seg-track); color: var(--text); }
+.langmenu a:focus-visible { outline: 3px solid var(--accent); outline-offset: -1px; }
+.langmenu a.on { color: var(--text); font-weight: 700; }
+.langmenu a.on::after { content: "✓"; content: "✓" / ""; color: var(--accent); font-weight: 800; }  /* aria-current sagt es schon */
+@media (max-width: 48em), (pointer: coarse) { .langmenu summary, .langmenu a { min-height: 44px; } }
+@media (forced-colors: active) { .langmenu ul { border: 1px solid CanvasText; } }
+html.lm-open .dlbar { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .langmenu summary::after { transition: none; } }
 
 /* ---------- Knopf ---------- */
 .btn { display: inline-block; background: var(--btn-bg); color: var(--btn-fg); padding: 13px 26px; border-radius: 999px;
@@ -96,6 +125,9 @@ body.doc h2 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -.01em; colo
 body.doc p, body.doc li { color: var(--body); }
 body.doc .meta { color: var(--muted); font-size: .88rem; }
 body.doc hr { border: 0; border-top: 1px solid var(--line); margin: 4rem auto; }
+/* Hinweis „nur deutsch/englisch“ ueber dem englischen Text (Unterseiten mit ?lang=fr) */
+body.doc > [data-nur] { margin-top: 40px; }
+body.doc > [data-nur]:not([hidden]) + h1#en { margin-top: 12px; }
 body.doc footer.site-foot { margin-top: 64px; }
 
 /* ---------- Direkt zum Inhalt (Tastatur) ---------- */
@@ -104,7 +136,7 @@ body.doc footer.site-foot { margin-top: 64px; }
 .skip-target:focus { outline: none; }
 
 /* ---------- Druck ---------- */
-@media print { header.site { position: static; -webkit-backdrop-filter: none; backdrop-filter: none; } .langsw, .topnav, .skip { display: none; } }
+@media print { header.site { position: static; -webkit-backdrop-filter: none; backdrop-filter: none; } .langsw, .langmenu, .topnav, .skip { display: none; } }
 
 /* Download-Leiste (nur iPhone, per Skript eingeblendet) */
 .dlbar { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50;

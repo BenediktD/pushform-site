@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Erzeugt aus ../index.html mit tools/website_englisch.py – nicht von Hand bearbeiten. -->
+<!-- Erzeugt aus ../index.html mit tools/website_sprachen.py – nicht von Hand bearbeiten. -->
 
 <html lang="en">
 <head>
@@ -15,6 +15,7 @@
 <link href="https://pushform.de/en/" rel="canonical"/>
 <link href="https://pushform.de/" hreflang="de" rel="alternate"/>
 <link href="https://pushform.de/en/" hreflang="en" rel="alternate"/>
+<link href="https://pushform.de/fr/" hreflang="fr" rel="alternate"/>
 <link href="https://pushform.de/en/" hreflang="x-default" rel="alternate"/>
 <meta content="website" property="og:type"/>
 <meta content="PushForm" property="og:site_name"/>
@@ -27,6 +28,8 @@
 <meta content="PushForm app icon and two app screens: yearly goal and camera counting" property="og:image:alt"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="de_DE" property="og:locale:alternate"/>
+<meta content="fr_FR" property="og:locale:alternate"/>
+
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="https://pushform.de/media/pushform-push-up-counter-app-preview.jpg" name="twitter:image"/>
 
@@ -40,18 +43,22 @@
   "url": "https://pushform.de/en/",
   "image": "https://pushform.de/media/pushform-app-icon-512.png",
   "screenshot": [
-   "https://pushform.de/media/screens/en/pushform-liegestuetze-zaehlen-kamera.jpg",
-   "https://pushform.de/media/screens/en/pushform-jahresziel-liegestuetze.jpg",
-   "https://pushform.de/media/screens/en/pushform-trainingsplan-liegestuetze.jpg",
-   "https://pushform.de/media/screens/en/pushform-wochen-challenge-rangliste.jpg",
-   "https://pushform.de/media/screens/en/pushform-liegestuetze-statistik.jpg"
+   "https://pushform.de/media/screens/en/pushform-push-up-counter-camera.jpg",
+   "https://pushform.de/media/screens/en/pushform-yearly-push-up-goal.jpg",
+   "https://pushform.de/media/screens/en/pushform-push-up-training-plan.jpg",
+   "https://pushform.de/media/screens/en/pushform-weekly-push-up-challenge.jpg",
+   "https://pushform.de/media/screens/en/pushform-push-up-stats.jpg"
   ],
   "sameAs": [
    "https://apps.apple.com/app/pushform-push-up-tracker/id6785243655"
   ],
   "operatingSystem": "iOS 17 or later (iPhone, including iPhone Duo)",
   "applicationCategory": "HealthApplication",
-  "inLanguage": "en",
+  "inLanguage": [
+   "de",
+   "en",
+   "fr"
+  ],
   "installUrl": "https://apps.apple.com/app/pushform-push-up-tracker/id6785243655",
   "downloadUrl": "https://apps.apple.com/app/pushform-push-up-tracker/id6785243655",
   "offers": {
@@ -112,7 +119,7 @@
     "name": "Which devices does PushForm run on?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "On iPhone with iOS 17 or later. That includes iPhone Duo, folded or unfolded. The app is available in German and English."
+     "text": "On iPhone with iOS 17 or later. That includes iPhone Duo, folded or unfolded. The app is available in English, German and French."
     }
    },
    {
@@ -150,7 +157,7 @@
   ]
  }
 ]</script>
-<link href="../site.css?v=20261201a" rel="stylesheet"/>
+<link href="../site.css?v=20261206b" rel="stylesheet"/>
 <script>document.documentElement.classList.add('js');</script>
 <style>
   .s { padding: 88px 20px; }
@@ -287,11 +294,19 @@
 </head>
 <body id="top">
 <header class="site">
+<!-- Kopfzeile: erzeugt mit tools/website_sprachen.py (KOPF) – hier nicht von Hand aendern. -->
 <a class="skip" href="#inhalt">Skip to content</a>
 <div class="topbar">
 <a class="brand" href="./"><span aria-hidden="true" class="fig"></span>PushForm</a>
 <nav aria-label="Sections" class="topnav"><a href="#top">Home</a><a href="#funktionen">Features</a><a href="#bewertungen">Reviews</a><a href="#fragen">Support</a></nav>
-<nav aria-label="Language" class="langsw"><a aria-label="Deutsch" data-lang="de" href="../" hreflang="de" lang="de">DE</a><a aria-current="page" aria-label="English" class="on" data-lang="en" href="./" hreflang="en" lang="en">EN</a></nav>
+<nav aria-label="Language" class="langmenu"><details>
+<summary><svg aria-hidden="true" class="globe" height="18" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="9.25"></circle><path d="M2.75 12h18.5M12 2.75c2.6 2.6 3.9 5.7 3.9 9.25S14.6 18.65 12 21.25M12 2.75C9.4 5.35 8.1 8.45 8.1 12s1.3 6.65 3.9 9.25"></path></svg><span aria-hidden="true" class="cur">EN</span><span class="vh">Language: English (EN)</span></summary>
+<ul role="list">
+<li><a aria-current="page" class="on" data-lang="en" href="./" hreflang="en" lang="en">English</a></li>
+<li><a data-lang="de" href="../" hreflang="de" lang="de">Deutsch</a></li>
+<li><a data-lang="fr" href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+</ul>
+</details></nav>
 </div>
 </header>
 <main class="skip-target" id="inhalt" tabindex="-1">
@@ -402,7 +417,7 @@
 </details>
 <details>
 <summary>Which devices does PushForm run on?</summary>
-<p>On iPhone with iOS 17 or later. That includes iPhone Duo, folded or unfolded. The app is available in German and English.</p>
+<p>On iPhone with iOS 17 or later. That includes iPhone Duo, folded or unfolded. The app is available in English, German and French.</p>
 </details>
 <details>
 <summary>What happens to my data?</summary>
@@ -462,10 +477,7 @@
   d.addEventListener('click',function(){ d.close(); });
 })();
 </script>
-<script>
-// Die gewaehlte Sprache merken, damit die Startseite nicht zurueckleitet.
-document.querySelectorAll('.langsw a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('pf_lang',a.getAttribute('data-lang'));}catch(e){}});});
-</script>
+<script src="../sprachmenue.js?v=20261206a"></script>
 <script>
 (function(){
   var els=document.querySelectorAll('.reveal, .stage');
