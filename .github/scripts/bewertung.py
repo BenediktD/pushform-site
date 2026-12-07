@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Traegt den App-Store-Durchschnitt in beide Startseiten ein: index.html und en/index.html.
+"""Traegt den App-Store-Durchschnitt in alle Startseiten ein: index.html, en/ und fr/.
 
 Laeuft woechentlich als GitHub-Job (.github/workflows/bewertung.yml), kann aber
 auch von Hand gestartet werden:  python3 .github/scripts/bewertung.py [--trocken]
@@ -32,7 +32,8 @@ LAENDER = ["de", "at", "ch", "us", "gb", "ca", "au", "nz", "ie", "nl", "be", "lu
            "pt", "se", "no", "dk", "fi", "pl", "cz", "hu", "ro", "gr", "tr", "in", "jp", "kr", "sg",
            "br", "mx", "ae", "za"]
 DATEI = "index.html"
-DATEI_EN = "en/index.html"   # erzeugt mit tools/website_englisch.py (App-Projekt)
+DATEI_EN = "en/index.html"   # erzeugt mit tools/website_sprachen.py (App-Projekt)
+DATEI_FR = "fr/index.html"   # ebenso; in index.html steht Franzoesisch in data-fr
 MIN_BEWERTUNGEN = 5        # darunter ist der Schnitt zu wackelig – dann lieber nichts aendern
 MAX_ALTER_TAGE = 30
 MONATE_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -98,6 +99,22 @@ def datum_en(tag):
     return f"{MONATE_EN[tag.month - 1]} {tag.day}, {tag.year}"
 
 
+MONATE_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+             "septembre", "octobre", "novembre", "décembre"]
+
+
+def datum_fr(tag):
+    # « au 1er décembre 2026 », sonst « au 7 décembre 2026 »
+    t = "1er" if tag.day == 1 else str(tag.day)
+    return f"{t} {MONATE_FR[tag.month - 1]} {tag.year}"
+
+
+STAND_FR = r"au (?:1er|\d{1,2}) [a-zéû]+ \d{4}"
+# Sprachen ausser DE/EN: je eine Kopie der Bewertung in index.html (data-<code>)
+# und eine eigene Seite. Neue Sprache: hier eintragen (siehe auch data-… in index.html).
+WEITERE = 1   # Anzahl weiterer Sprachen (heute: fr)
+
+
 # Findet das englische Datum in beiden Schreibungen ("30 Nov 2026" von frueher
 # und "Nov 30, 2026" seit 05.12.2026), damit der Umstieg nichts kaputt macht.
 STAND_EN = r"as of ((?:\d{1,2} [A-Z][a-z]{2} \d{4})|(?:[A-Z][a-z]{2} \d{1,2}, \d{4}))"
@@ -133,7 +150,13 @@ def main():
         raise SystemExit("Bisherigen Wert oder Stand in en/ nicht gefunden – nichts geaendert.")
     en_passt = (alt_en.group(1) == alt_de.replace(",", ".")
                 and stand_en.group(1) == datum_en(stand_datum))
-    if wert_de == alt_de and alter < MAX_ALTER_TAGE and en_passt:
+    html_fr = open(DATEI_FR, encoding="utf-8").read()
+    alt_fr = re.search(r'<strong>(\d,\d) étoiles sur 5</strong>', html_fr)
+    stand_fr = re.search(STAND_FR, html_fr)
+    if not alt_fr or not stand_fr:
+        raise SystemExit("Bisherigen Wert oder Stand in fr/ nicht gefunden – nichts geaendert.")
+    fr_passt = alt_fr.group(1) == alt_de and stand_fr.group(0) == "au " + datum_fr(stand_datum)
+    if wert_de == alt_de and alter < MAX_ALTER_TAGE and en_passt and fr_passt:
         print("Keine Aenderung noetig.")
         ausgabe("changed", "false")
         return
@@ -143,10 +166,14 @@ def main():
                     f'<strong>{wert_de}</strong><span class="vh"> von 5 Sternen</span>', 1)
     html = ersetzen(html, r'<strong>\d\.\d</strong><span class="vh"> out of 5 stars</span>',
                     f'<strong>{wert}</strong><span class="vh"> out of 5 stars</span>', 1)
-    html = ersetzen(html, r"--fill:\d+%", f"--fill:{fuellung}%", 2)
-    # Block "Was Nutzer sagen"
-    html = ersetzen(html, r'<strong data-en="\d\.\d out of 5 stars">\d,\d von 5 Sternen</strong>',
-                    f'<strong data-en="{wert} out of 5 stars">{wert_de} von 5 Sternen</strong>', 1)
+    html = ersetzen(html, r'<strong>\d,\d</strong><span class="vh"> étoiles sur 5</span>',
+                    f'<strong>{wert_de}</strong><span class="vh"> étoiles sur 5</span>', 1)
+    html = ersetzen(html, r"--fill:\d+%", f"--fill:{fuellung}%", 2 + WEITERE)
+    # Block "Was Nutzer sagen": jede Sprache als eigenes Attribut bzw. sichtbarer Text
+    html = ersetzen(html, r'data-en="\d\.\d out of 5 stars"', f'data-en="{wert} out of 5 stars"', 1)
+    html = ersetzen(html, r'data-fr="\d,\d étoiles sur 5"', f'data-fr="{wert_de} étoiles sur 5"', 1)
+    html = ersetzen(html, r'>\d,\d von 5 Sternen</strong>', f'>{wert_de} von 5 Sternen</strong>', 1)
+    html = ersetzen(html, STAND_FR, "au " + datum_fr(heute), 1)
     html = ersetzen(html, r"Stand \d{2}\.\d{2}\.\d{4}", f"Stand {heute:%d.%m.%Y}", 1)
     html = ersetzen(html, STAND_EN,
                     f"as of {datum_en(heute)}", 1)
@@ -159,12 +186,21 @@ def main():
                        f"<strong>{wert} out of 5 stars</strong>", 1)
     html_en = ersetzen(html_en, STAND_EN, f"as of {datum_en(heute)}", 1)
 
+    # Franzoesische Startseite
+    html_fr = ersetzen(html_fr, r'<strong>\d,\d</strong><span class="vh"> étoiles sur 5</span>',
+                       f'<strong>{wert_de}</strong><span class="vh"> étoiles sur 5</span>', 1)
+    html_fr = ersetzen(html_fr, r"--fill:\d+%", f"--fill:{fuellung}%", 1)
+    html_fr = ersetzen(html_fr, r"<strong>\d,\d étoiles sur 5</strong>",
+                       f"<strong>{wert_de} étoiles sur 5</strong>", 1)
+    html_fr = ersetzen(html_fr, STAND_FR, "au " + datum_fr(heute), 1)
+
     zusammenfassung = f"{wert_de} (Stand {heute:%d.%m.%Y})"
     if trocken:
         print(f"Trockenlauf – wuerde schreiben: {zusammenfassung}")
         return
     open(DATEI, "w", encoding="utf-8").write(html)
     open(DATEI_EN, "w", encoding="utf-8").write(html_en)
+    open(DATEI_FR, "w", encoding="utf-8").write(html_fr)
     print(f"Geschrieben: {zusammenfassung}")
     ausgabe("changed", "true")
     ausgabe("summary", zusammenfassung)
