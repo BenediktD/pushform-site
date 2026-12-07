@@ -24,6 +24,7 @@ import math
 import os
 import re
 import sys
+import time
 import urllib.request
 
 APP_ID = "6785243655"
@@ -44,14 +45,26 @@ def ausgabe(schluessel, wert):
             f.write(f"{schluessel}={wert}\n")
 
 
+VERSUCHE = 4               # je Land; Apple antwortet Cloud-Rechnern gelegentlich mit 403/429/5xx
+WARTEN_S = [5, 20, 60]     # Pause vor dem 2., 3. und 4. Versuch
+
+
 def land_holen(land):
+    """Ein Land, mit Wiederholungen. Am 07.12.2026 brach der Wochenlauf ab, weil
+    eine einzelne Abfrage scheiterte – lokal lief dasselbe Skript durch. Erst wenn
+    alle Versuche scheitern, wird abgebrochen (nichts geschrieben)."""
     url = f"https://itunes.apple.com/lookup?id={APP_ID}&country={land}"
     req = urllib.request.Request(url, headers={"User-Agent": "pushform-site-bewertung"})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as antwort:
-            daten = json.load(antwort)
-    except (OSError, ValueError) as fehler:   # Netz, TLS, kaputtes JSON
-        raise SystemExit(f"Apple nicht erreichbar ({land}: {fehler}) – nichts geaendert.")
+    for versuch in range(VERSUCHE):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as antwort:
+                daten = json.load(antwort)
+            break
+        except (OSError, ValueError) as fehler:   # Netz, TLS, HTTP-Fehler, kaputtes JSON
+            if versuch == VERSUCHE - 1:
+                raise SystemExit(f"Apple nicht erreichbar ({land}: {fehler}, {VERSUCHE} Versuche) – nichts geaendert.")
+            print(f"{land}: {fehler} – neuer Versuch in {WARTEN_S[versuch]} s", flush=True)
+            time.sleep(WARTEN_S[versuch])
     treffer = daten.get("results") or []
     if not treffer:                            # App in diesem Land nicht im Store
         return 0.0, 0
@@ -64,6 +77,7 @@ def holen():
     statt mit einem verzerrten Schnitt weiterzurechnen."""
     summe, anzahl = 0.0, 0
     for land in LAENDER:
+        time.sleep(0.5)
         schnitt, n = land_holen(land)
         summe += schnitt * n
         anzahl += n
