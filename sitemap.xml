@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://pushform.de/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://pushform.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pushform.de/en/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pushform.de/fr/"/>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://pushform.de/en/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://pushform.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pushform.de/en/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pushform.de/fr/"/>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://pushform.de/fr/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://pushform.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pushform.de/en/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pushform.de/fr/"/>
@@ -42,10 +42,10 @@
     <image:image><image:loc>https://pushform.de/media/pushform-app-icon.jpg</image:loc></image:image>
     <image:image><image:loc>https://pushform.de/media/pushform-app-icon-512.png</image:loc></image:image>
     <image:image><image:loc>https://pushform.de/media/pushform-push-up-counter-app-preview.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pushform.de/media/screens/en/pushform-push-up-counter-camera.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pushform.de/media/screens/en/pushform-yearly-push-up-goal.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pushform.de/media/screens/en/pushform-push-up-training-plan.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pushform.de/media/screens/en/pushform-weekly-push-up-challenge.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pushform.de/media/screens/en/pushform-push-up-stats.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/screens/fr/pushform-compteur-pompes-camera.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/screens/fr/pushform-objectif-annuel-pompes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/screens/fr/pushform-programme-pompes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/screens/fr/pushform-defi-hebdomadaire-pompes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pushform.de/media/screens/fr/pushform-statistiques-pompes.jpg</image:loc></image:image>
   </url>
 </urlset>
