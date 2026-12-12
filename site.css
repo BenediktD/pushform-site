@@ -118,16 +118,16 @@ footer.site-foot .row { margin-top: 8px; }
    deshalb wird jedes Kind auf die Lesebreite begrenzt. */
 body.doc > :where(:not(header, footer, script, dialog, .skip-target)) { max-width: 760px; margin-left: auto; margin-right: auto; padding-left: 20px; padding-right: 20px; }
 body.doc > ul, body.doc > ol { padding-left: calc(20px + 1.4em); }
-body.doc > h1:first-of-type, body.doc > h1#en { margin-top: 56px; }
+body.doc > h1:first-of-type, body.doc > #en { margin-top: 56px; }
 body.doc h1, body.doc h2 { overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
-body.doc h1 { font-size: clamp(1.7rem, 3.6vw, 2.2rem); line-height: 1.15; letter-spacing: -.025em; color: var(--text); font-weight: 750; margin-bottom: 8px; }
+body.doc h1, body.doc .doc-h1 { font-size: clamp(1.7rem, 3.6vw, 2.2rem); line-height: 1.15; letter-spacing: -.025em; color: var(--text); font-weight: 750; margin-bottom: 8px; }
 body.doc h2 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -.01em; color: var(--text); margin-top: 2.2rem; }
 body.doc p, body.doc li { color: var(--body); }
 body.doc .meta { color: var(--muted); font-size: .88rem; }
 body.doc hr { border: 0; border-top: 1px solid var(--line); margin: 4rem auto; }
 /* Hinweis „nur deutsch/englisch“ ueber dem englischen Text (Unterseiten mit ?lang=fr) */
 body.doc > [data-nur] { margin-top: 40px; }
-body.doc > [data-nur]:not([hidden]) + h1#en { margin-top: 12px; }
+body.doc > [data-nur]:not([hidden]) + #en { margin-top: 12px; }
 body.doc footer.site-foot { margin-top: 64px; }
 
 /* ---------- Direkt zum Inhalt (Tastatur) ---------- */
