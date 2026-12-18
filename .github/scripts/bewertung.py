@@ -168,7 +168,7 @@ def main():
                     f'<strong>{wert}</strong><span class="vh"> out of 5 stars</span>', 1)
     html = ersetzen(html, r'<strong>\d,\d</strong><span class="vh"> étoiles sur 5</span>',
                     f'<strong>{wert_de}</strong><span class="vh"> étoiles sur 5</span>', 1)
-    html = ersetzen(html, r"--fill:\d+%", f"--fill:{fuellung}%", 2 + WEITERE)
+    html = ersetzen(html, r"--fill:\d+%", f"--fill:{fuellung}%", 3 + WEITERE)   # Kopf je Sprache + Block unten
     # Block "Was Nutzer sagen": jede Sprache als eigenes Attribut bzw. sichtbarer Text
     html = ersetzen(html, r'data-en="\d\.\d out of 5 stars"', f'data-en="{wert} out of 5 stars"', 1)
     html = ersetzen(html, r'data-fr="\d,\d étoiles sur 5"', f'data-fr="{wert_de} étoiles sur 5"', 1)
@@ -181,7 +181,7 @@ def main():
     # Englische Startseite: dieselben Stellen, nur ohne data-en
     html_en = ersetzen(html_en, r'<strong>\d\.\d</strong><span class="vh"> out of 5 stars</span>',
                        f'<strong>{wert}</strong><span class="vh"> out of 5 stars</span>', 1)
-    html_en = ersetzen(html_en, r"--fill:\d+%", f"--fill:{fuellung}%", 1)
+    html_en = ersetzen(html_en, r"--fill:\d+%", f"--fill:{fuellung}%", 2)
     html_en = ersetzen(html_en, r"<strong>\d\.\d out of 5 stars</strong>",
                        f"<strong>{wert} out of 5 stars</strong>", 1)
     html_en = ersetzen(html_en, STAND_EN, f"as of {datum_en(heute)}", 1)
@@ -189,7 +189,7 @@ def main():
     # Franzoesische Startseite
     html_fr = ersetzen(html_fr, r'<strong>\d,\d</strong><span class="vh"> étoiles sur 5</span>',
                        f'<strong>{wert_de}</strong><span class="vh"> étoiles sur 5</span>', 1)
-    html_fr = ersetzen(html_fr, r"--fill:\d+%", f"--fill:{fuellung}%", 1)
+    html_fr = ersetzen(html_fr, r"--fill:\d+%", f"--fill:{fuellung}%", 2)
     html_fr = ersetzen(html_fr, r"<strong>\d,\d étoiles sur 5</strong>",
                        f"<strong>{wert_de} étoiles sur 5</strong>", 1)
     html_fr = ersetzen(html_fr, STAND_FR, "au " + datum_fr(heute), 1)

@@ -240,7 +240,6 @@ if(z!=='de')location.replace(z+'/'+location.search+location.hash);})();
   .reviews { max-width: 900px; margin: 0 auto; }
   .reviews .score { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 32px;
                     padding: 0; border: 0; text-align: center; color: var(--muted); }
-  .reviews .score .stars { color: var(--star); letter-spacing: 1px; }
   .reviews .score strong { color: var(--text); font-size: 1rem; }
   .reviews .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
   .reviews figure { margin: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -401,7 +400,7 @@ if(z!=='de')location.replace(z+'/'+location.search+location.hash);})();
     <section class="reviews" aria-labelledby="reviews-h">
       <div class="h2wrap"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--brand1)"/><stop offset="1" style="stop-color:var(--brand2)"/></linearGradient></defs><path fill="url(#g1)" d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg><h2 id="reviews-h" data-en="What people say about PushForm" data-fr="Ils parlent de PushForm">Was andere über PushForm sagen</h2></div>
       <p class="score">
-        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span class="sf" style="--fill:94%" aria-hidden="true">★★★★★</span>
         <strong data-en="4.7 out of 5 stars" data-fr="4,7 étoiles sur 5">4,7 von 5 Sternen</strong>
         <span data-en="on the App Store · as of Dec 14, 2026" data-fr="sur l’App Store · au 14 décembre 2026">im App Store · Stand 14.12.2026</span>
       </p>
