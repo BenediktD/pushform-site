@@ -41,8 +41,8 @@ header.site { position: sticky; top: 0; z-index: 40; background: var(--bg1);
               border-bottom: 1px solid var(--line); }
 .topbar { max-width: 980px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text); text-decoration: none; }
-.brand .fig { width: 22px; height: 22px; background: var(--text);
-              -webkit-mask: url(figure.png) center/contain no-repeat; mask: url(figure.png) center/contain no-repeat; }
+/* Das App-Icon aus dem Store (icon.png) */
+.brand .fig { width: 28px; height: 28px; border-radius: 6.5px; background: url(icon.png) center/cover no-repeat; }
 .brand:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 
 /* Sprungmarken zu den Abschnitten der Startseite */
